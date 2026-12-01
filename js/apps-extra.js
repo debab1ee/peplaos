@@ -1,5 +1,5 @@
 /* =========================================================
-   Extra apps: Peplaz Wrapped (both), Purple Photobooth + Bordi's Tarot (Sri Bish)
+   Extra apps: Peplaz Wrapped (both), Purple Photobooth (Sri Bish)
    ========================================================= */
 (() => {
   const D = window.PEPLA;
@@ -23,7 +23,7 @@
         : { bg: "linear-gradient(160deg,#ffbe0b,#fb5607)", html: `<small>Stickers sent</small><div class="wr-big">${n(m.stickers)}</div><p>That's about ${Math.round(m.stickers / W.daysActive)} stickers a day.</p><p class="wr-sub">Words are for people with fewer stickers.</p>` },
       { bg: "linear-gradient(160deg,#03045e,#000)", html: `<small>Your peak hour</small><div class="wr-big">${hour(W.peakHour)}</div><p>And <b>${n(W.lateNight)}</b> messages between midnight and 4 AM.</p><p class="wr-sub">${her ? "Go to sleep, Sristi. (We say this with love.)" : "The wine was talking. Probably."}</p>` },
       { bg: "linear-gradient(160deg,#06d6a0,#073b4c)", html: `<small>Your busiest day</small><div class="wr-big wr-mid">${esc(W.busiestDay)}</div><p><b>${n(W.busiestDayCount)}</b> messages in one day.</p><p class="wr-sub">${her ? "Punnu sent 367 that same day. Nobody remembers what happened on 13 May." : "Sri Bish sent 284 that same day. Nobody remembers what happened on 13 May."}</p>` },
-      { bg: "linear-gradient(160deg,#ef476f,#7b2cbf)", html: `<small>Your most @-mentioned</small><div class="wr-big wr-mid">${esc(W.mostMentioned)}</div><p>You tagged ${esc(W.mostMentioned)} more than anyone else.</p><p class="wr-sub">He still hasn't replied.</p>` },
+      { bg: "linear-gradient(160deg,#ef476f,#7b2cbf)", html: `<small>Your most @-mentioned</small><div class="wr-big wr-mid">${esc(W.mostMentioned)}</div><p>You tagged ${esc(W.mostMentioned)} more than anyone else.</p><p class="wr-sub">${W.mostMentioned === "Gunnu" ? "Gunnu rani, amader chokher moni. Our only sadness: she never comes to meet us." : "They still haven't replied."}</p>` },
       { bg: "linear-gradient(160deg,#ffafcc,#cdb4db)", dark: true, html: her
         ? `<small>Love, in numbers</small><div class="wr-big">${W.goodMornings}</div><p>good mornings to the peplaz, and ${W.loveYous} "love you"s.</p><p class="wr-sub">The group's sunshine, officially.</p>`
         : `<small>Love, in numbers</small><div class="wr-big">${W.loveYous}</div><p>"love you"s, plus ${W.goodMornings} good mornings.</p><p class="wr-sub">Most of the love-yous arrived after the second glass of wine.</p>` },
@@ -144,49 +144,4 @@
     onClose(win) { win._stopBooth && win._stopBooth(); return true; },
   });
 
-  /* ================= BORDI'S TAROT ================= */
-  const DECK = [
-    { name: "The Bordi", icon: "crown", text: "You look after everyone. This card says: let someone look after you for once." },
-    { name: "The Roaster", icon: "flame", text: "Your words are sharp because your eyes are clear. Use them, then forgive generously." },
-    { name: "The Purple Heart", icon: "heart", text: "Love that lasts. Borahae energy surrounds you." },
-    { name: "The Late Gift", icon: "gift", text: "Good things arrive late sometimes. They still arrive." },
-    { name: "The Sleepy Reader", icon: "book-open", text: "Chapter 48 can wait. Your dreams can't." },
-    { name: "The Singer", icon: "mic-vocal", text: "Your voice is meant to be heard. Sing more, worry less." },
-    { name: "The Yarn", icon: "spline", text: "Slow, steady, one stitch at a time. Something beautiful is being made." },
-    { name: "The Safe Cake", icon: "cake", text: "Choose what is good for you. Your body will thank you, and so will we." },
-    { name: "The Office Baddie", icon: "briefcase", text: "Your work is seen. Ask for what you're worth." },
-    { name: "The Good Morning", icon: "sun", text: "New beginnings. Someone is glad you're awake today." },
-    { name: "The Second Lead", icon: "tv", text: "Root for yourself the way you root for the second lead." },
-    { name: "The Peplaz", icon: "users", text: "Four idiots who would fight anyone for you. That is a fortune in itself." },
-  ];
-  OS.register("tarot", {
-    users: ["chullu"], name: "Bordi's Tarot", title: "Bordi's Tarot — past, present, future", icon: "moon-star", color: "linear-gradient(135deg,#240046,#c77dff)", dock: true, w: 720, h: 560,
-    render(body) {
-      body.innerHTML = `
-        <div class="tt">
-          <header><small>a gentle reading for amader bordi</small><h2>${ico("moon-star")} Bordi's Tarot</h2><p class="muted">Take a breath. Tap each card to turn it over.</p></header>
-          <div class="tt-spread"></div>
-          <div class="tt-foot"><button class="btn primary tt-draw">${ico("sparkles")} Draw three cards</button></div>
-        </div>`;
-      const spread = $(".tt-spread", body);
-      const draw = () => {
-        sfx("swap");
-        const pick = DECK.slice().sort(() => Math.random() - 0.5).slice(0, 3);
-        spread.innerHTML = pick.map((c, k) => `
-          <div class="tt-card" style="--d:${k * 0.12}s">
-            <div class="tt-in">
-              <div class="tt-back">${ico("moon-star")}<span>${["past", "present", "future"][k]}</span></div>
-              <div class="tt-face"><small>${["past", "present", "future"][k]}</small><div class="tt-ico">${ico(c.icon)}</div><b>${esc(c.name)}</b><p>${esc(c.text)}</p></div>
-            </div>
-          </div>`).join("");
-        spread.querySelectorAll(".tt-card").forEach((c) => (c.onclick = () => {
-          if (c.classList.contains("flip")) return;
-          c.classList.add("flip"); sfx("magic");
-          if (spread.querySelectorAll(".tt-card.flip").length === 3) setTimeout(() => OS.notify("moon-star", "Your reading", "The cards agree: you are loved, and you should sleep earlier."), 700);
-        }));
-      };
-      $(".tt-draw", body).onclick = draw;
-      draw();
-    },
-  });
 })();

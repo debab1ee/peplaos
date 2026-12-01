@@ -951,3 +951,34 @@ body[data-profile="chullu"] .ph-nav .ico-svg, body[data-profile="chullu"] .ph-he
 .ys-yarns { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 4px; } .ys-yarns i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; box-shadow: 0 0 0 1px rgba(0,0,0,.1); }
 .ys-steps { padding-left: 18px; margin: 0 0 8px; display: grid; gap: 6px; line-height: 1.45; }
 .ys-pattern .btn { width: 100%; }
+
+/* Khabar Scanner v2 */
+.ks-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.ks-search { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 6px 12px; box-shadow: 0 3px 10px rgba(0,0,0,.06); flex: 1; min-width: 180px; color: var(--muted); }
+.ks-search input { border: 0; outline: none; font: inherit; font-size: 13px; flex: 1; background: none; color: #222; }
+.ks-filters { display: flex; gap: 6px; flex-wrap: wrap; } .ks-filters .chip { display: inline-flex; gap: 4px; align-items: center; }
+.ks-list section { margin-bottom: 12px; }
+.ks-list h4 { margin: 4px 0 6px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #2d6a4f; }
+.ks-food { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border-left: 4px solid #ccc; }
+.ks-food b { font-size: 13px; } .ks-food small { font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; opacity: .75; }
+.ks-food.safe { border-left-color: #2d6a4f; } .ks-food.nope { border-left-color: #c1121f; text-decoration: none; } .ks-food.check { border-left-color: #e09f00; }
+.ks-score { flex-direction: column; justify-content: center; text-align: center; padding: 10px 18px; }
+.ks-score b { font-size: 32px; line-height: 1; } .ks-score span { font-size: 11px; font-weight: 600; max-width: 90px; }
+.ks-pills { display: flex; gap: 6px; margin-top: 6px; }
+.ks-pill { font-family: var(--font); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,.15); }
+.ks-pill.ok { background: #2d6a4f; color: #fff; } .ks-pill.no { background: #c1121f; color: #fff; } .ks-pill.ask { background: #e09f00; color: #222; }
+.ks-empty { padding: 20px; text-align: center; }
+
+/* Purple Room photos */
+.pr-head.has-hero { background-size: cover; background-position: center 30%; border-radius: 16px; padding: 22px 20px; min-height: 140px; align-items: flex-end; }
+.pr-credit, .pr-suga a { display: block; font-size: 10px; color: rgba(255,255,255,.6); text-decoration: none; margin-top: 4px; }
+.pr-suga { flex: none; width: 120px; margin: 0; }
+.pr-suga img { width: 120px; height: 150px; object-fit: cover; object-position: center 20%; border-radius: 12px; display: block; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+/* Sristi+ trailers */
+.sp-poster.has-img { color: #fff; } .sp-poster.has-img b { text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.sp-player { position: absolute; inset: 0; z-index: 5; background: rgba(10,5,20,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; }
+.sp-player.hidden { display: none; }
+.sp-frame { width: min(100%, 720px); aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
+.sp-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.sp-player .btn { flex: none; }
+.sp { position: relative; }

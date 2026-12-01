@@ -60,7 +60,7 @@
   const term = () => document.querySelector(".term").innerText;
   run("help"); run("credits");
   if (who === "punnu") { run("ghoti-bekai"); run("cgpa"); }
-  else { run("roast punnu"); run("scan luchi"); run("mishti"); run("ghoti-bekai"); }
+  else { run("roast punnu"); run("roast gunnu"); run("scan luchi"); run("mishti"); run("ghoti-bekai"); }
   await sleep(200);
   check("terminal: credits", /bugs khoma korben/i.test(term()));
   if (who === "punnu") {
@@ -69,6 +69,7 @@
   } else {
     check("terminal: help lists her commands", term().includes("borahae") && !term().includes("cgpa "));
     check("terminal: roast + scan work", term().includes("Not for bordi") && P.roasts.Punnu.some((r) => term().includes(r)));
+    check("terminal: we never roast Gunnu", term().includes("amader chokher moni"));
     check("terminal: Mishti Bhandar is closed for her", term().includes("closed for bordi"));
     check("terminal: his commands don't exist for her", term().includes("command not found: ghoti-bekai"));
   }
@@ -96,9 +97,10 @@
     const sw = OS.windows.get("scanner");
     sw.querySelector(".ks-food").click(); await sleep(1000);
     check("scanner: luchi is not for bordi", /Not for bordi/.test(sw.querySelector(".ks-out").textContent));
-    const rw = OS.windows.get("roast");
-    rw.querySelector("[data-roast]").click(); await sleep(50);
-    check("roast desk: roasts someone", rw.querySelector(".rd-text").textContent.length > 20);
+    check("scanner: 45+ foods in sections", sw.querySelectorAll(".ks-food").length >= 45 && sw.querySelectorAll(".ks-list h4").length >= 5);
+    sw.querySelector('[data-f="safe"]').click(); await sleep(30);
+    check("scanner: Safe filter only shows safe foods", [...sw.querySelectorAll(".ks-food")].every((b) => b.classList.contains("safe")));
+    check("no Roast Desk or Tarot", !OS.apps.roast && !OS.apps.tarot);
     const bw = OS.windows.get("belated");
     await sleep(2600);
     check("belated: every tracking step completes", bw.querySelectorAll(".bel-steps li.done").length === P.belatedSteps.length);
@@ -112,11 +114,9 @@
   ww.querySelector(".wr-r").click(); await sleep(100);
   check("wrapped: slide 2 shows the message count", ww.textContent.includes(P.wrapped.messages.toLocaleString("en-IN")));
   const bw2 = OS.windows.get("brainrot");
-  check("brainrot: this person's own deck", bw2 && bw2.querySelector(".card .nm").textContent === P.cards[0].name);
+  if (who === "punnu") check("brainrot: his deck", bw2 && bw2.querySelector(".card .nm").textContent === P.cards[0].name);
+  else check("brainrot: not on her side", !bw2 && !OS.forUser(OS.apps.brainrot));
   if (who === "chullu") {
-    const tw = OS.windows.get("tarot");
-    tw.querySelectorAll(".tt-card").forEach((c) => c.click()); await sleep(50);
-    check("tarot: three cards turn over", tw.querySelectorAll(".tt-card.flip").length === 3);
     check("photobooth: ready, asks before using the camera", !!OS.windows.get("booth").querySelector(".pb-start"));
     const yw = OS.windows.get("yarn");
     yw.querySelector("[data-pattern]").click(); await sleep(50);

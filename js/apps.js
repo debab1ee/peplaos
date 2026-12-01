@@ -244,6 +244,10 @@
     "tell that to Logan Roy", "ami ekhon ektu byasto achi nahole toke jhamtam", "-1000 aura", "ork ork", "happy birthday though",
     "aro matlami koro pecho",
   ];
+  const herReplies = [
+    "ha re", "haaa", "same", "yesss", "noice", "thenkkk", "jai hok", "amader bordi",
+    "we adore you", "go to sleep, Sristi", "borahae", "++++++",
+  ];
   const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
   const avatar = (f) => `<span class="av" style="background:${f.color || "#8e8e93"}">${f.icon ? ico(f.icon) : esc(initials(f.name))}</span>`;
   const shownThreads = new Set();
@@ -256,7 +260,7 @@
           <div class="msgs-chat">
             <div class="msgs-head"></div>
             <div class="msgs-body"></div>
-            <form class="msgs-input"><input placeholder="iMessage (they will roast you)" /><button class="btn primary" style="flex:none">${ico("send")}</button></form>
+            <form class="msgs-input"><input placeholder="${OS.profileId === "chullu" ? "iMessage (they adore you)" : "iMessage (they will roast you)"}" /><button class="btn primary" style="flex:none">${ico("send")}</button></form>
           </div>
         </div>`;
       const list = $(".msgs-list", body), chat = $(".msgs-body", body), head = $(".msgs-head", body);
@@ -304,7 +308,7 @@
         await sleep(700); chat.appendChild(t); chat.scrollTop = 1e9;
         await sleep(1200); t.remove();
         sfx("pop");
-        chat.appendChild(el("div", "bubble", esc(rand(autoReplies))));
+        chat.appendChild(el("div", "bubble", esc(rand(OS.profileId === "chullu" ? herReplies : autoReplies))));
         chat.scrollTop = 1e9;
       };
 
@@ -641,7 +645,7 @@
           stopMic();
           OS.confetti(260, true);
           OS.sys("celebrate");
-          setTimeout(() => OS.notify("sparkles", "Wish received", "Processing… estimated delivery: when Kendall wins.", 6000), 800);
+          setTimeout(() => OS.notify("sparkles", "Wish received", D.cakeWish || "Processing… estimated delivery: when Kendall wins.", 6000), 800);
           setTimeout(() => {                                 // the birthday seal
             const sr = $(".seal-reveal", body);
             $("img", sr).src = (D.cakeReveal || {}).img || "assets/seal.jpg";
@@ -685,7 +689,7 @@
           });
         } catch {
           ctx.close().catch(() => {}); ctx = null;
-          return OS.notify("mic-off", "No mic", "Mic blocked. Allow the microphone, or just tap the candles, you lazy peplapig.");
+          return OS.notify("mic-off", "No mic", D.micBlocked || "Mic blocked. Allow the microphone, or just tap the candles, you lazy peplapig.");
         }
         if (ctx.state === "suspended") await ctx.resume().catch(() => {});
         const an = ctx.createAnalyser();
@@ -700,7 +704,7 @@
         const t0 = Date.now();
         meter.classList.add("on");
         micBtn.innerHTML = `${ico("mic-off")} Stop listening`;
-        OS.notify("mic", "Listening…", "Blow! Hard! Like you're cooling a glass of mulled wine!");
+        OS.notify("mic", "Listening…", D.micLine || "Blow! Hard! Like you're cooling a glass of mulled wine!");
         timer = setInterval(() => {
           an.getByteFrequencyData(freq);
           an.getByteTimeDomainData(time);
@@ -890,6 +894,7 @@
 
   /* ================= BRAINROT CARDS ================= */
   OS.register("brainrot", {
+    users: ["punnu"],
     name: "Brainrot.app", title: "Brainrot Trading Cards — Peplaz Edition", icon: "brain", color: "linear-gradient(#ffe259,#ffa751)", dock: true, w: 760, h: 560,
     render(body) {
       body.innerHTML = `<div class="cards"></div>`;
@@ -936,7 +941,7 @@
       ["borahae", "turn everything purple"],
       ["suga", "bias check"],
       ["goodmorning", "say it to the peplaz (they won't reply)"],
-      ["roast <name>", "roast punnu, gunnu, debabiee or peplaz"],
+      ["roast punnu", "the only person we roast"],
       ["scan <food>", "is it safe for bordi? e.g. scan luchi"],
       ["kdrama", "one more episode?"],
       ["sleep", "what you should be doing"],
@@ -1047,7 +1052,7 @@
         if (low === "clear") { [...t.querySelectorAll(".line")].forEach((l) => l !== promptLine && l.remove()); return; }
         if (low === "help" || low.startsWith("help ")) return print(helpText(low.slice(5).trim()));
         if (low.startsWith("cat ")) { const f = raw.slice(4).trim(); return print(files[f] ? (files[f].includes("<span") ? files[f] : esc(files[f])) : `<span class="err">cat: ${esc(f)}: No such file. Like your plans.</span>`); }
-        if (low.startsWith("roast ") && OS.profileId === "chullu") { const who = Object.keys(D.roasts).find((k) => k.toLowerCase().replace("the ", "").startsWith(low.slice(6).trim())); sfx(who ? "magic" : "error"); return print(who ? `<span class="yel">${esc(rand(D.roasts[who]))}</span>\n<span class="muted">— ${esc(rand(D.roastStamps))}</span>` : `<span class="err">roast who? try punnu, gunnu, debabiee or peplaz</span>`); }
+        if (low.startsWith("roast ") && OS.profileId === "chullu") { const t = low.slice(6).trim(); if (t.startsWith("punnu") || t.startsWith("pecho")) { sfx("magic"); return print(`<span class="yel">${esc(rand(D.roasts.Punnu))}</span>\n<span class="muted">— ${esc(rand(D.roastStamps))}</span>`); } sfx("pop"); return print(t.startsWith("gunnu") ? `<span class="cyn">No. Gunnu rani is amader chokher moni.</span> (our only sadness: she never comes to meet us)` : t.startsWith("deba") ? `<span class="cyn">No. Debabiee is the cutu babie, the apple of our eye.</span>` : `<span class="muted">we only roast Punnu. try: roast punnu</span>`); }
         if (low.startsWith("scan ") && OS.profileId === "chullu") { const f = D.foods.find((x) => x.name.toLowerCase().startsWith(low.slice(5).trim())); return print(f ? OS.foodVerdictText(f) : `<span class="err">never heard of it. open Khabar Scanner.</span>`); }
         if (low.startsWith("open ")) { const a = low.slice(5).trim(); const id = Object.keys(OS.apps).filter((k) => OS.forUser(OS.apps[k])).find((k) => k === a || OS.apps[k].name.toLowerCase().startsWith(a)); if (id) { OS.open(id); return print(`opening ${esc(OS.apps[id].name)}…`); } return print(`<span class="err">no app called ${esc(a)}. type apps to see them.</span>`); }
         const fn = cmds[low];

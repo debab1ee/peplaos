@@ -48,6 +48,9 @@ window.PEPLA_PROFILES.chullu = {
 
   // Certified safe cake: no gluten, no dairy.
   cakeLabel: true,
+  cakeWish: "Wish granted. Delivered on time, unlike this birthday.",
+  micLine: "Blow gently, bordi. Or hard. You're the boss.",
+  micBlocked: "Mic blocked. Allow the microphone, or just tap the candles, bordi.",
   cakeReveal: {
     img: "images/chullu/WhatsApp Image 2026-12-01 at 15.58.19 (3).jpeg",
     caption: "Happy belated 25th, amader bordi. Borahae.",
@@ -97,38 +100,45 @@ window.PEPLA_PROFILES.chullu = {
   files: {
     "affirmations.txt": "You are allowed to rest.\nYour roasts are a public service.\nYou are amader bordi.",
     "reading_list.md": "# currently reading\n- chapter 47 of something (it's 3 am)\n- chapter 48 (tomorrow, she says)",
-    "safe_foods.txt": "fruit chaat, macher jhol, aloo posto, rice, oat milk coffee, sorbet",
+    "safe_foods.txt": "fruit chaat, macher jhol, alu posto, bhaat, daab, oat milk coffee, sorbet",
     "peplaz_lore.md": "# peplaz lore\n- a professional agency. est. 2019\n- 4 people, 1 brain cell\n- Sri Bish is holding the brain cell",
   },
 
   // ---- Affirmations.app ---------------------------------------------------
   affirmations: [
-    { cat: "For bordi", text: "You are amader bordi. The group would fall apart without you (it already barely holds together)." },
-    { cat: "For bordi", text: "You are allowed to be the eldest and still be babied." },
-    { cat: "For bordi", text: "Your 'good morning beautiful peplaz' is the reason we get out of bed. Mostly." },
-    { cat: "For bordi", text: "Being 25 looks illegal on you." },
+    // Be yourself
+    { cat: "Be yourself", text: "You don't have to shrink to fit anywhere. The right places make room for you." },
+    { cat: "Be yourself", text: "You are not too much. You are exactly enough, at full volume." },
+    { cat: "Be yourself", text: "Nobody else gets to decide who you are. That job is yours, and you're good at it." },
+    { cat: "Be yourself", text: "The things that make you different are the things that make you you." },
+    { cat: "Be yourself", text: "You can be soft and sharp, silly and serious, all at once. You contain multitudes." },
+    { cat: "Be yourself", text: "Your taste, your voice, your way of seeing things: none of it needs anyone's approval." },
+    // Courage
+    { cat: "Courage", text: "You are allowed to take up space." },
+    { cat: "Courage", text: "Being scared and doing it anyway is the bravest version of you." },
+    { cat: "Courage", text: "You have survived every hard day so far. Your record is perfect." },
+    { cat: "Courage", text: "Say the thing. Ask for the thing. Want the thing." },
+    { cat: "Courage", text: "You don't need permission to begin." },
+    { cat: "Courage", text: "You can outgrow what no longer fits. That isn't failure. That's growth." },
+    // Inner you
+    { cat: "Inner you", text: "Look inward. The person you find there deserves your loudest love." },
+    { cat: "Inner you", text: "Be as kind to yourself as you are to everyone you love." },
+    { cat: "Inner you", text: "You are worthy of the same love you give away so freely." },
+    { cat: "Inner you", text: "Your feelings are valid, even the messy ones." },
+    { cat: "Inner you", text: "Talk to yourself the way you'd talk to your best friend." },
+    { cat: "Inner you", text: "You are allowed to be proud of yourself. Today. Out loud." },
+    { cat: "Inner you", text: "The way you see the world is a gift. Trust it." },
+    // Rest
+    { cat: "Rest", text: "Rest is not a reward. It's a right." },
+    { cat: "Rest", text: "You are allowed to slow down. The world will wait." },
+    { cat: "Rest", text: "You don't have to earn your softness." },
+    { cat: "Rest", text: "Protecting your peace is not selfish." },
+    // For bordi
+    { cat: "For bordi", text: "You take care of everyone. Let yourself be taken care of too." },
+    { cat: "For bordi", text: "Your voice, singing, laughing or saying good morning, makes our world warmer." },
+    { cat: "For bordi", text: "Twenty-five looks good on you, and it only gets better from here." },
+    { cat: "For bordi", text: "You are loved exactly as you are. Not for who you could be. For who you are." },
     { cat: "For bordi", text: "Belated does not mean forgotten. It means we wanted it to be perfect." },
-    { cat: "Rest", text: "You are allowed to rest. The emails will still be there, unfortunately." },
-    { cat: "Rest", text: "Logging off at six is not laziness. It's a boundary." },
-    { cat: "Rest", text: "The fic will wait. Go to sleep. (It won't wait, but you should still sleep.)" },
-    { cat: "Rest", text: "You don't have to finish the whole drama tonight." },
-    { cat: "Rest", text: "Drink some water. Not chai. Water." },
-    { cat: "Pretty & hot", text: "You are pretty. This is not up for debate." },
-    { cat: "Pretty & hot", text: "Today you are hot AND correct." },
-    { cat: "Pretty & hot", text: "Your hair flip has ended careers." },
-    { cat: "Pretty & hot", text: "The mirror is lucky." },
-    { cat: "Roaster", text: "Your roasts are a public service." },
-    { cat: "Roaster", text: "You are not mean. You are accurate." },
-    { cat: "Roaster", text: "Someone has to keep Punnu humble. Thank you for your service." },
-    { cat: "Work", text: "You could run a marketing agency. You basically already do." },
-    { cat: "Work", text: "You did work they didn't even know existed. Be proud of that." },
-    { cat: "Work", text: "Your boss is lucky. Your boss does not know this yet." },
-    { cat: "Soft", text: "You deserve a cake that loves you back. Gluten-free, dairy-free, full of love." },
-    { cat: "Soft", text: "You sing like the group chat has never deserved." },
-    { cat: "Soft", text: "Crochet one row at a time. Same with life." },
-    { cat: "Soft", text: "Your art makes the world a little softer." },
-    { cat: "Soft", text: "You are loved by four idiots, and that counts for a lot." },
-    { cat: "Soft", text: "Borahae. We will love you until the end." },
   ],
 
   // ---- Good morning streak (real dates from the group chat export) -------
@@ -138,7 +148,7 @@ window.PEPLA_PROFILES.chullu = {
   // ---- Belated.app ---------------------------------------------------------
   belatedSteps: [
     { date: "08 Nov", title: "Order placed", text: "Sri Bish turned 25. The peplaz agency received the alert.", icon: "shopping-bag" },
-    { date: "09 Nov", title: "Processing", text: "Gunnu said \"we'll do something\". Nobody did anything.", icon: "loader" },
+    { date: "09 Nov", title: "Processing", text: "Gunnu rani promised to come over and help. Amader chokher moni is still on her way.", icon: "loader" },
     { date: "14 Nov", title: "Delayed at peplaz customs", text: "Inspected by four idiots. Held for 'quality checks'.", icon: "triangle-alert" },
     { date: "26 Nov", title: "Rerouted", text: "Punnu got his birthday site first. Sri Bish was sad. The agency felt very, very guilty.", icon: "route" },
     { date: "01 Dec", title: "Out for delivery", text: "Debabideb is writing code as fast as humanly possible.", icon: "truck" },
@@ -152,6 +162,17 @@ window.PEPLA_PROFILES.chullu = {
     { id: "QV7lClfeYNY", title: "SWIM + 2.0 at the Guggenheim", sub: "The Tonight Show" },
   ],
   btsMvLink: "https://www.youtube.com/watch?v=KxC6MFtbxPM",
+  // Freely licensed photos from Wikimedia Commons (credit shown in the app)
+  btsHero: {
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/BTS_for_Dispatch_White_Day_Special%2C_27_February_2019_01.jpg/960px-BTS_for_Dispatch_White_Day_Special%2C_27_February_2019_01.jpg",
+    credit: "Photo: Dispatch, CC BY 3.0, via Wikimedia Commons",
+    page: "https://commons.wikimedia.org/wiki/File:BTS_for_Dispatch_White_Day_Special,_27_February_2019_01.jpg",
+  },
+  sugaPhoto: {
+    img: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Suga_for_BTS_5th_anniversary_party_in_LA_photoshoot_by_Dispatch%2C_May_2018_06.jpg",
+    credit: "Photo: Dispatch, CC BY 3.0, via Wikimedia Commons",
+    page: "https://commons.wikimedia.org/wiki/File:Suga_for_BTS_5th_anniversary_party_in_LA_photoshoot_by_Dispatch,_May_2018_06.jpg",
+  },
 
   // ---- Roast Desk ----------------------------------------------------------
   roastStamps: ["kede debo", "dhur bal", "jai hok", "ashun sabdhane", "thenkkk", "++++++"],
@@ -161,58 +182,79 @@ window.PEPLA_PROFILES.chullu = {
       "IIM topper with a 9.28 CGPA, and he still can't choose between nonta and meetha.",
       "His hair has a skincare routine. His sleep schedule does not.",
       "Two glasses of wine and he starts a TED talk about how much he loves us.",
+      "930 stickers in four months. Use your words, pecho.",
       "Pecho matal. That's the roast. That's all of it.",
-    ],
-    Gunnu: [
-      "Gunnu says 'Drinking is injurious to health' like he's ever met health.",
-      "Gunnu was the 'introvert topper type'. Now he's just the introvert.",
-      "Gunnu's FYP is 100% food and 0% plans.",
-    ],
-    Debabiee: [
-      "Debabiee built an entire operating system and still opens with 'bugs khoma korben'.",
-      "'Amar dayitto ne.' She has never taken responsibility for anything. Iconic.",
-      "She'll call you crying for 25 more years and you'll pick up every single time.",
-    ],
-    "The peplaz": [
-      "Four people, one brain cell, and Sri Bish is holding it.",
-      "The peplaz agency, est. 2019. Clients: zero. Drama: infinite.",
-      "400 messages a day and not one completed plan.",
     ],
   },
 
   // ---- Khabar Scanner (dairy-free + gluten-free) ----------------------------
+  // cat = section in the app. gluten/dairy: true = contains. check = "ask first" + why.
   foods: [
-    { name: "Luchi", gluten: true, dairy: false },
-    { name: "Rosogolla", gluten: false, dairy: true },
-    { name: "Mishti doi", gluten: false, dairy: true },
-    { name: "Sandesh", gluten: false, dairy: true },
-    { name: "Momo", gluten: true, dairy: false },
-    { name: "Pizza", gluten: true, dairy: true },
-    { name: "Phuchka", gluten: true, dairy: false },
-    { name: "Maggi", gluten: true, dairy: false },
-    { name: "Kachori", gluten: true, dairy: false },
-    { name: "Ice cream", gluten: false, dairy: true },
-    { name: "Fruit chaat", gluten: false, dairy: false },
-    { name: "Macher jhol", gluten: false, dairy: false },
-    { name: "Aloo posto", gluten: false, dairy: false },
-    { name: "Sorbet", gluten: false, dairy: false },
-    { name: "Oat milk coffee", gluten: false, dairy: false, note: "check the oats are certified gluten-free" },
-    { name: "Biryani", check: "often made with ghee and doi — ask first" },
-    { name: "Chicken kosha", check: "sometimes marinated in doi — ask first" },
-    { name: "Sushi", check: "soy sauce has wheat — ask for tamari" },
-    { name: "Dark chocolate", check: "some have milk — read the label" },
+    // Bengali home food
+    { cat: "Bengali home food", name: "Luchi", gluten: true, dairy: false },
+    { cat: "Bengali home food", name: "Ruti", gluten: true, dairy: false },
+    { cat: "Bengali home food", name: "Porota", gluten: true, dairy: false, note: "often fried in ghee too" },
+    { cat: "Bengali home food", name: "Dal-bhaat", gluten: false, dairy: false, note: "safe, as long as the tadka isn't ghee" },
+    { cat: "Bengali home food", name: "Macher jhol", gluten: false, dairy: false },
+    { cat: "Bengali home food", name: "Alu posto", gluten: false, dairy: false },
+    { cat: "Bengali home food", name: "Chingri malaikari", gluten: false, dairy: false, note: "coconut milk, not cow's milk" },
+    { cat: "Bengali home food", name: "Shukto", check: "many recipes add dudh — ask first" },
+    { cat: "Bengali home food", name: "Khichuri", check: "often finished with ghee — ask first" },
+    { cat: "Bengali home food", name: "Biryani", check: "often made with ghee and doi — ask first" },
+    { cat: "Bengali home food", name: "Chicken kosha", check: "sometimes marinated in doi — ask first" },
+    { cat: "Bengali home food", name: "Mutton kosha", check: "sometimes marinated in doi — ask first" },
+    // Street food
+    { cat: "Street food", name: "Phuchka", gluten: true, dairy: false },
+    { cat: "Street food", name: "Momo", gluten: true, dairy: false },
+    { cat: "Street food", name: "Egg roll", gluten: true, dairy: false },
+    { cat: "Street food", name: "Chowmein", gluten: true, dairy: false },
+    { cat: "Street food", name: "Singara", gluten: true, dairy: false },
+    { cat: "Street food", name: "Kochuri", gluten: true, dairy: false },
+    { cat: "Street food", name: "Maggi", gluten: true, dairy: false },
+    { cat: "Street food", name: "Pizza", gluten: true, dairy: true },
+    { cat: "Street food", name: "Jhalmuri", check: "muri is safe, but some chanachur has wheat — ask first" },
+    { cat: "Street food", name: "Telebhaja", check: "besan is safe, but the batter is often mixed with maida — ask first" },
+    // Mishti & desserts
+    { cat: "Mishti & desserts", name: "Rosogolla", gluten: false, dairy: true },
+    { cat: "Mishti & desserts", name: "Sandesh", gluten: false, dairy: true },
+    { cat: "Mishti & desserts", name: "Mishti doi", gluten: false, dairy: true },
+    { cat: "Mishti & desserts", name: "Payesh", gluten: false, dairy: true },
+    { cat: "Mishti & desserts", name: "Ice cream", gluten: false, dairy: true },
+    { cat: "Mishti & desserts", name: "Cake", gluten: true, dairy: true, note: "unless it's a certified safe cake (see cake.exe)" },
+    { cat: "Mishti & desserts", name: "Nolen gur patali", gluten: false, dairy: false },
+    { cat: "Mishti & desserts", name: "Sorbet", gluten: false, dairy: false },
+    { cat: "Mishti & desserts", name: "Fruit chaat", gluten: false, dairy: false },
+    { cat: "Mishti & desserts", name: "Dark chocolate", check: "some have milk — read the label" },
+    // K-drama & anime food
+    { cat: "K-drama & anime food", name: "Korean ramyeon", gluten: true, dairy: false },
+    { cat: "K-drama & anime food", name: "Bingsu", gluten: false, dairy: true, note: "usually topped with condensed milk" },
+    { cat: "K-drama & anime food", name: "Tteokbokki", check: "the rice cakes are safe, but gochujang often has wheat — ask first" },
+    { cat: "K-drama & anime food", name: "Kimbap", check: "soy sauce and fish cake can have wheat — ask first" },
+    { cat: "K-drama & anime food", name: "Japchae", check: "glass noodles are safe, the soy sauce isn't — ask for tamari" },
+    { cat: "K-drama & anime food", name: "Sushi", check: "soy sauce has wheat — ask for tamari" },
+    { cat: "K-drama & anime food", name: "Onigiri", gluten: false, dairy: false, note: "check fillings with soy sauce or mayo" },
+    { cat: "K-drama & anime food", name: "Mochi", gluten: false, dairy: false, note: "rice flour; some fillings have cream" },
+    // Drinks
+    { cat: "Drinks", name: "Dudh cha", gluten: false, dairy: true },
+    { cat: "Drinks", name: "Lal cha", gluten: false, dairy: false },
+    { cat: "Drinks", name: "Lassi", gluten: false, dairy: true },
+    { cat: "Drinks", name: "Boba milk tea", gluten: false, dairy: true, note: "ask for oat milk" },
+    { cat: "Drinks", name: "Oat milk coffee", gluten: false, dairy: false, note: "check the oats are certified gluten-free" },
+    { cat: "Drinks", name: "Daab", gluten: false, dairy: false },
+    { cat: "Drinks", name: "Lebu jol", gluten: false, dairy: false },
+    { cat: "Drinks", name: "Beer", gluten: true, dairy: false, note: "leave it for Punnu" },
   ],
 
-  // ---- Sristi+ (K-dramas and anime) — swap in her real favourites ----------
+  // ---- Sristi+ (K-dramas and anime) — official trailers on YouTube -------
+  // yt = YouTube video id of an official trailer (Netflix K-Content, Crunchyroll, GKIDS)
   shows: [
-    { row: "Continue watching", title: "The CEO Who Fell for the Intern", kind: "K-drama", ep: "Ep 16: the one where they almost hold hands", prog: 94 },
-    { row: "Continue watching", title: "Reincarnated as the Villainess", kind: "Anime", ep: "Ep 11 of 12. 'Finishing it tomorrow.'", prog: 88 },
-    { row: "Because you cried at 3 am", title: "Second Lead Syndrome: A Love Story", kind: "K-drama", ep: "16 episodes of pain", prog: 100 },
-    { row: "Because you cried at 3 am", title: "Contract Marriage, Real Feelings", kind: "K-drama", ep: "Rewatch #3", prog: 60 },
-    { row: "Because you cried at 3 am", title: "My Neighbour Is a Grumpy Producer", kind: "K-drama", ep: "New episode every night at 2 am", prog: 40 },
-    { row: "Anime you'll finish 'tomorrow'", title: "Slice of Life at 3 AM", kind: "Anime", ep: "Season 2", prog: 30 },
-    { row: "Anime you'll finish 'tomorrow'", title: "Magical Girl, Office Worker", kind: "Anime", ep: "Ep 5", prog: 45 },
-    { row: "Anime you'll finish 'tomorrow'", title: "Spirited Away From My Inbox", kind: "Anime", ep: "Movie", prog: 10 },
+    { row: "Continue watching", title: "Twenty-Five Twenty-One", kind: "K-drama", yt: "gYp4cKumTwU", ep: "Ep 16: you're 25 now too", prog: 94 },
+    { row: "Continue watching", title: "SPY x FAMILY", kind: "Anime", yt: "6sosTNRw_uQ", ep: "Ep 11 of 12. 'Finishing it tomorrow.'", prog: 88 },
+    { row: "Because you cried at 3 am", title: "Crash Landing on You", kind: "K-drama", yt: "eXMjTXL2Vks", ep: "Rewatch #3 (tissues ready)", prog: 100 },
+    { row: "Because you cried at 3 am", title: "Queen of Tears", kind: "K-drama", yt: "Gg2D8zrzlOA", ep: "16 episodes of pain", prog: 60 },
+    { row: "Anime you'll finish 'tomorrow'", title: "Your Name.", kind: "Anime film", yt: "RuyHIkXdYf8", ep: "Cried twice. Will cry again.", prog: 70 },
+    { row: "Anime you'll finish 'tomorrow'", title: "Spirited Away", kind: "Anime film", yt: "1fkHzj9a2XE", ep: "Comfort watch", prog: 100 },
+    { row: "Anime you'll finish 'tomorrow'", title: "HAIKYU!!", kind: "Anime", yt: "ZJsioRyeVSw", ep: "Season 4 · one more episode", prog: 45 },
   ],
 
   // ---- Archive of Our Chullu (AO3 parody) ----------------------------------
@@ -223,25 +265,6 @@ window.PEPLA_PROFILES.chullu = {
     { title: "The Gluten-Free Bakery on the Corner", words: "61,200", chapters: "19/?", tags: ["Coffee Shop AU", "Bakery AU", "Dairy-Free Pastries", "Cozy"], summary: "A bakery where everything is safe to eat, and the baker writes notes on the boxes." },
     { title: "Crochet Club Meets at Midnight", words: "33,000", chapters: "11/12", tags: ["Cozy", "Yarn", "Granny Squares", "Comfort Read"], summary: "Every stitch is a secret. Every scarf is a love letter." },
     { title: "She Said Good Morning 46 Times", words: "4,600", chapters: "1/1", tags: ["Fluff", "Group Chat", "Peplaz", "Based On A True Story"], summary: "And every single time, someone was glad she did." },
-  ],
-
-  // ---- Brainrot.app — her deck (she is the legendary one) -------------------
-  cards: [
-    { name: "Sristerina Borahina", art: ["crown", "heart"], rarity: "BELATED LEGENDARY", who: "sri bish (amader bordi)",
-      stats: { Roast: "9999", Prettiness: "∞", Gluten: "0", Dairy: "0" },
-      move: "Good Morning Beautiful Peplaz — wakes the whole group. Nobody replies. She does it anyway." },
-    { name: "Chullulero Yarnissima", art: ["spline", "palette"], rarity: "MYTHIC (crafty)", who: "chullu, with a crochet hook",
-      stats: { Crochet: "MAX", Art: "MAX", Patience: "high", Sleep: "low" },
-      move: "Granny Square Barrage — gifts you a scarf you did not deserve." },
-    { name: "Sristi Sugarina", art: ["mic-vocal", "music-2"], rarity: "EPIC", who: "the resident singer",
-      stats: { Vocals: "9000", Bias: "Suga", "Voice notes": "142", Borahae: "always" },
-      move: "Encore — the peplaz stand up and cry." },
-    { name: "Punnurino Sealini", art: ["seal", "wine"], rarity: "RARE (roastable)", who: "punnu",
-      stats: { Aura: "9000", CGPA: "9.28", Stickers: "930", Rizz: "??" },
-      move: "Pecho Matal — two glasses in, declares love for everyone." },
-    { name: "Peplapig Supremo", art: ["piggy-bank", "crown"], rarity: "MYTHIC (ds³)", who: "peplaz agency, est. 2019",
-      stats: { Founded: "2019", Members: "4", "Brain cell holder": "Sri Bish", Love: "too much" },
-      move: "Group Chat Spam — 20,703 messages, 0 plans." },
   ],
 
   // ---- Peplaz Wrapped (real stats from the group chat export, Apr–Jul 2026) ----

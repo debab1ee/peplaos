@@ -131,8 +131,8 @@
       const vids = D.btsVideos || [];
       body.innerHTML = `
         <div class="pr">
-          <header class="pr-head">
-            <div><small>ARMY since forever</small><h2>Purple Room</h2></div>
+          <header class="pr-head ${D.btsHero ? "has-hero" : ""}" ${D.btsHero ? `style="background-image:linear-gradient(90deg,rgba(27,11,58,.92),rgba(27,11,58,.35)),url('${D.btsHero.img}')"` : ""}>
+            <div><small>ARMY since forever</small><h2>Purple Room</h2>${D.btsHero ? `<a class="pr-credit" href="${esc(D.btsHero.page)}" target="_blank" rel="noopener">${esc(D.btsHero.credit)}</a>` : ""}</div>
             <button class="pr-bora">${ico("heart")} borahae</button>
           </header>
           <div class="pr-main">
@@ -142,7 +142,7 @@
             </div>
           </div>
           <section class="pr-bias">
-            <div class="pr-bias-badge">${ico("crown")}</div>
+            ${D.sugaPhoto ? `<figure class="pr-suga"><img src="${D.sugaPhoto.img}" alt="Suga" loading="lazy" /><a href="${esc(D.sugaPhoto.page)}" target="_blank" rel="noopener">${esc(D.sugaPhoto.credit)}</a></figure>` : `<div class="pr-bias-badge">${ico("crown")}</div>`}
             <div>
               <h3>Bias: Min Yoongi</h3>
               <p>SUGA. Agust D. Rapper, producer, songwriter, and the reason she will not be taking questions right now.</p>
@@ -217,16 +217,24 @@
           <div class="sp-brand">Sristi<span>+</span></div>
           ${rows.map((r) => `<h3>${esc(r)}</h3><div class="sp-row">${shows.filter((s) => s.row === r).map((s) => {
             const k = shows.indexOf(s);
-            return `<button class="sp-card" data-k="${k}"><div class="sp-poster" style="background:${grad(k)}"><span class="sp-kind">${esc(s.kind)}</span><b>${esc(s.title)}</b></div><div class="sp-prog"><i style="width:${s.prog}%"></i></div><small>${esc(s.ep)}</small></button>`;
+            const bg = s.yt ? `linear-gradient(transparent 35%, rgba(0,0,0,.85)), url('https://i.ytimg.com/vi/${encodeURIComponent(s.yt)}/hqdefault.jpg') center/cover` : grad(k);
+            return `<button class="sp-card" data-k="${k}"><div class="sp-poster ${s.yt ? "has-img" : ""}" style="background:${bg}"><span class="sp-kind">${esc(s.kind)}</span><b>${esc(s.title)}</b></div><div class="sp-prog"><i style="width:${s.prog}%"></i></div><small>${esc(s.ep)}</small></button>`;
           }).join("")}</div>`).join("")}
+          <div class="sp-player hidden"><div class="sp-frame"></div><button class="btn sp-close">${ico("x")} Close trailer</button></div>
         </div>`;
+      const player = $(".sp-player", body);
+      const playTrailer = (s) => {
+        $(".sp-frame", player).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(s.title)} trailer"></iframe>`;
+        player.classList.remove("hidden");
+      };
+      $(".sp-close", player).onclick = () => { sfx("close"); player.classList.add("hidden"); $(".sp-frame", player).innerHTML = ""; };
       body.querySelectorAll(".sp-card").forEach((b) => (b.onclick = () => {
         const s = shows[+b.dataset.k];
         OS.dialog({
           icon: "moon", title: `Play "${s.title}"?`, sound: "pop",
           text: rand(["It's late, bordi. You have office tomorrow.", "One more episode turns into six. We know you.", "The second lead is going to break your heart again."]),
           buttons: [
-            { label: "One more episode", primary: true, onClick: () => OS.notify("tv", "Playing…", rand(["Tissues are on the left.", "Don't fall for the second lead. (You will.)", "We'll check on you at 3 am."])) },
+            { label: s.yt ? "Watch the trailer" : "One more episode", primary: true, onClick: () => { if (s.yt) playTrailer(s); OS.notify("tv", "Playing…", rand(["Tissues are on the left.", "Don't fall for the second lead. (You will.)", "We'll check on you at 3 am."])); } },
             { label: "Go to sleep", onClick: () => OS.notify("heart", "Proud of you", "Good night, Sristi. The drama will still be there.") },
           ],
         });
@@ -276,11 +284,16 @@
   });
 
   /* ================= KHABAR SCANNER (gluten + dairy) ================= */
+  // A quick reference: every food shows its verdict at a glance; tap one for the full scan.
   const verdict = (f) => {
     if (f.check) return { kind: "check", label: "Ask first", why: f.check };
     const bad = [f.gluten && "gluten", f.dairy && "dairy"].filter(Boolean);
     if (!bad.length) return { kind: "safe", label: "Safe for bordi", why: f.note || "no gluten, no dairy" };
-    return { kind: "nope", label: "Not for bordi", why: `contains ${bad.join(" and ")}` };
+    return { kind: "nope", label: "Not for bordi", why: `contains ${bad.join(" and ")}${f.note ? ` (${f.note})` : ""}` };
+  };
+  const pill = (what, val) => {
+    const st = val === true ? ["no", "contains"] : val === false ? ["ok", "none"] : ["ask", "ask"];
+    return `<span class="ks-pill ${st[0]}">${what}: ${st[1]}</span>`;
   };
   const scold = (f, v) => v.kind === "safe"
     ? rand(["Good choice, bordi. We're so proud.", "Safe and delicious. Eat well.", "This one loves you back."])
@@ -289,62 +302,52 @@
   OS.foodVerdictText = (f) => { const v = verdict(f); return `<span class="${v.kind === "safe" ? "cyn" : v.kind === "check" ? "yel" : "err"}">${esc(f.name)}: ${esc(v.label)}</span> (${esc(v.why)})\n${esc(scold(f, v))}`; };
 
   OS.register("scanner", {
-    users: ONLY, name: "Khabar Scanner", title: "Khabar Scanner — is it safe for bordi?", icon: "scan-line", color: "linear-gradient(135deg,#80ed99,#38a3a5)", dock: true, w: 720, h: 600,
+    users: ONLY, name: "Khabar Scanner", title: "Khabar Scanner — is it safe for bordi?", icon: "scan-line", color: "linear-gradient(135deg,#80ed99,#38a3a5)", dock: true, w: 780, h: 640,
     render(body) {
-      const foods = D.foods || [];
-      let safePicks = 0;
+      const foods = (D.foods || []).map((f) => ({ ...f, v: verdict(f) }));
+      const cats = [...new Set(foods.map((f) => f.cat || "Other"))];
+      const count = (k) => foods.filter((f) => f.v.kind === k).length;
+      let filter = "all", q = "";
       body.innerHTML = `
         <div class="ks">
           <div class="ks-top">
-            <div class="ks-screen"><div class="ks-beam"></div><div class="ks-out"><b>Pick a food</b><small>We'll check it for gluten and dairy.</small></div></div>
-            <div class="ks-score">${ico("heart")} <span>0</span> safe picks</div>
+            <div class="ks-screen"><div class="ks-beam"></div><div class="ks-out"><b>Tap a food to scan it</b><small>Every food is checked for gluten and dairy. Green is safe, amber means ask first, red is a no.</small></div></div>
+            <div class="ks-score"><b>${count("safe")}</b><span>safe foods to choose from</span></div>
           </div>
-          <div class="ks-grid">${foods.map((f, k) => `<button class="ks-food" data-k="${k}">${esc(f.name)}</button>`).join("")}</div>
+          <div class="ks-tools">
+            <label class="ks-search">${ico("search")}<input type="search" placeholder="Search foods… e.g. luchi" aria-label="Search foods" /></label>
+            <div class="ks-filters">
+              <button class="chip on" data-f="all">All ${foods.length}</button>
+              <button class="chip" data-f="safe">${ico("circle-check")} Safe ${count("safe")}</button>
+              <button class="chip" data-f="check">${ico("circle-help")} Ask first ${count("check")}</button>
+              <button class="chip" data-f="nope">${ico("circle-x")} Not for bordi ${count("nope")}</button>
+            </div>
+          </div>
+          <div class="ks-list"></div>
           <p class="ks-note muted">${ico("info")} Made with love, not medical advice. Always check labels and ask the kitchen.</p>
         </div>`;
-      const screen = $(".ks-screen", body), out = $(".ks-out", body);
-      body.querySelectorAll(".ks-food").forEach((b) => (b.onclick = async () => {
-        const f = foods[+b.dataset.k], v = verdict(f);
-        screen.className = "ks-screen scanning"; out.innerHTML = `<b>Scanning ${esc(f.name)}…</b>`;
-        sfx("key"); await sleep(250); sfx("key"); await sleep(250); sfx("key"); await sleep(250);
-        screen.className = `ks-screen ${v.kind}`;
-        out.innerHTML = `<b>${ico(v.kind === "safe" ? "circle-check" : v.kind === "check" ? "circle-help" : "circle-x")} ${esc(v.label)}</b><small>${esc(f.name)}: ${esc(v.why)}</small><p>${esc(scold(f, v))}</p>`;
-        b.classList.remove("safe", "nope", "check"); b.classList.add(v.kind);
-        sfx(v.kind === "safe" ? "magic" : v.kind === "check" ? "notify" : "error");
-        if (v.kind === "safe" && !b.dataset.counted) { b.dataset.counted = 1; safePicks++; $(".ks-score span", body).textContent = safePicks; if (safePicks === 5) OS.confetti(120); }
-      }));
-    },
-  });
-
-  /* ================= ROAST DESK ================= */
-  OS.register("roast", {
-    users: ONLY, name: "Roast Desk", title: "Roast Desk — Chief Roasting Officer", icon: "flame", color: "linear-gradient(135deg,#ff9e00,#ff006e)", dock: true, w: 640, h: 560,
-    render(body) {
-      const targets = Object.keys(D.roasts || {});
-      let who = targets[0];
-      body.innerHTML = `
-        <div class="rd">
-          <header><small>peplaz agency (est. 2019) · Roasting Department</small><h2>${ico("flame")} Roast Desk</h2><p class="muted">Chief Roasting Officer: Sri Bish. Pick a victim.</p></header>
-          <div class="rd-targets">${targets.map((t) => `<button class="chip ${t === who ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
-          <div class="rd-card"><p class="rd-text">Pick someone. They deserve it.</p><div class="rd-stamp"></div></div>
-          <div class="rd-actions">
-            <button class="btn primary" data-roast>${ico("flame")} Roast</button>
-            <button class="btn" data-stamp>${ico("stamp")} Stamp it</button>
-            <button class="btn" data-copy>${ico("copy")} Copy for the group</button>
-          </div>
-        </div>`;
-      const text = $(".rd-text", body), stamp = $(".rd-stamp", body);
-      body.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { sfx("click"); who = b.dataset.t; body.querySelectorAll("[data-t]").forEach((x) => x.classList.toggle("on", x === b)); roast(); }));
-      const roast = () => {
-        const pool = D.roasts[who] || [];
-        let next = rand(pool); if (pool.length > 1) while (next === text.textContent) next = rand(pool);
-        text.textContent = next; stamp.textContent = ""; stamp.classList.remove("on");
-        const c = $(".rd-card", body); c.classList.remove("burn"); void c.offsetWidth; c.classList.add("burn");
-        sfx("swap");
+      const list = $(".ks-list", body), screen = $(".ks-screen", body), out = $(".ks-out", body);
+      const draw = () => {
+        const shown = foods.filter((f) => (filter === "all" || f.v.kind === filter) && f.name.toLowerCase().includes(q));
+        list.innerHTML = shown.length ? cats.map((c) => {
+          const items = shown.filter((f) => (f.cat || "Other") === c);
+          return items.length ? `<section><h4>${esc(c)}</h4><div class="ks-grid">${items.map((f) => `<button class="ks-food ${f.v.kind}" data-k="${foods.indexOf(f)}"><b>${esc(f.name)}</b><small>${esc(f.v.label)}</small></button>`).join("")}</div></section>` : "";
+        }).join("") : `<p class="muted ks-empty">No food called "${esc(q)}" yet. Ask Debabideb to add it.</p>`;
+        list.querySelectorAll(".ks-food").forEach((b) => (b.onclick = () => scan(foods[+b.dataset.k])));
       };
-      $("[data-roast]", body).onclick = roast;
-      $("[data-stamp]", body).onclick = () => { stamp.textContent = rand(D.roastStamps || ["kede debo"]); stamp.classList.remove("on"); void stamp.offsetWidth; stamp.classList.add("on"); sfx("error"); };
-      $("[data-copy]", body).onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(text.textContent + (stamp.textContent ? " — " + stamp.textContent : "")).catch(() => {}); OS.notify("copy", "Copied", "Paste it in the group. They'll survive."); };
+      const scan = async (f) => {
+        const v = f.v;
+        screen.className = "ks-screen scanning"; out.innerHTML = `<b>Scanning ${esc(f.name)}…</b>`;
+        sfx("key"); await sleep(220); sfx("key"); await sleep(220); sfx("key"); await sleep(220);
+        screen.className = `ks-screen ${v.kind}`;
+        out.innerHTML = `<b>${ico(v.kind === "safe" ? "circle-check" : v.kind === "check" ? "circle-help" : "circle-x")} ${esc(f.name)}: ${esc(v.label)}</b>
+          <div class="ks-pills">${pill("Gluten", f.check ? undefined : !!f.gluten)}${pill("Dairy", f.check ? undefined : !!f.dairy)}</div>
+          <small>${esc(v.why)}</small><p>${esc(scold(f, v))}</p>`;
+        sfx(v.kind === "safe" ? "magic" : v.kind === "check" ? "notify" : "error");
+      };
+      $(".ks-search input", body).addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); draw(); });
+      body.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { sfx("click"); filter = b.dataset.f; body.querySelectorAll("[data-f]").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
+      draw();
     },
   });
 

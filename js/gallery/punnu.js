@@ -35,7 +35,7 @@
       },
       {
         "file": "WhatsApp Image 2026-11-23 at 15.55.37.jpeg",
-        "caption": "Chai pe charcha, boss mode"
+        "caption": "Cha-er sathe adda, boss mode"
       },
       {
         "file": "WhatsApp Image 2026-11-23 at 15.55.37 (1).jpeg",

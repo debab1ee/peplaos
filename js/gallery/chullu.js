@@ -26,11 +26,11 @@
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.19.jpeg",
-        "caption": "Tea, dupatta, absolute elegance"
+        "caption": "Cha, orna, and that look"
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.19 (2).jpeg",
-        "caption": "Forest walk, main character lighting"
+        "caption": "Forest walk, effortlessly pretty"
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.21 (1).jpeg",
@@ -42,7 +42,7 @@
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 16.01.45 (2).jpeg",
-        "caption": "Pujo pandal, she outshone the idols"
+        "caption": "Pandel hopping at Pujo"
       }
     ]
   },
@@ -61,11 +61,11 @@
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.21 (2).jpeg",
-        "caption": "Office Diwali, effortlessly stunning"
+        "caption": "Office Diwali, stunning as usual"
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.20.jpeg",
-        "caption": "The office got prettier the day she joined"
+        "caption": "Office look, ten on ten"
       }
     ]
   },
@@ -92,7 +92,7 @@
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 16.01.42 (3).jpeg",
-        "caption": "School-girl Sristi, already judging us"
+        "caption": "School-days Sristi, already judging us"
       }
     ]
   },
@@ -103,7 +103,7 @@
     "items": [
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.19 (1).jpeg",
-        "caption": "The cheek kiss that started a thousand sighs"
+        "caption": "Getting all the love she deserves"
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.23.jpeg",
@@ -111,7 +111,7 @@
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.23 (1).jpeg",
-        "caption": "Squad selfie, she's the reason it's cute"
+        "caption": "Squad selfie"
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.22 (2).jpeg",
@@ -119,7 +119,7 @@
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.22 (1).jpeg",
-        "caption": "Winter, red dupatta, best company"
+        "caption": "Winter, red orna, best company"
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.22.jpeg",
@@ -154,11 +154,11 @@
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 15.58.24 (1).jpeg",
-        "caption": "Thinking about which of us to roast next"
+        "caption": "Deciding how to roast Punnu today"
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 16.01.41 (2).jpeg",
-        "caption": "Soft, sleepy, adorable. Don't tell her we said it."
+        "caption": "Sleepy and adorable"
       },
       {
         "file": "WhatsApp Image 2026-12-01 at 16.01.41.jpeg",
