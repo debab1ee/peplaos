@@ -36,20 +36,40 @@
   const doodle = (k, cls = "") => `<svg class="doodle ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${DOODLES[k]}</svg>`;
   const PASTELS = [["#fde2e4", "#c9184a"], ["#e2ece9", "#2d6a4f"], ["#fff1e6", "#bc6c25"], ["#e9e4ff", "#5a3fc0"], ["#dff3ff", "#1d6fa5"], ["#fff8c9", "#8a6d00"], ["#ffe5f1", "#a4135f"]];
 
-  /* ================= AFFIRMATIONS ================= */
+  /* ================= AFFIRMATIONS — written on the city ================= */
+  // Each affirmation appears on a different street scene (all drawn in CSS):
+  // a brick wall, a rooftop billboard, a road sign, a neon sign, a station board,
+  // a shop shutter and a bus-stop poster. Swipe to walk down the street.
+  const SCENES = ["brick", "billboard", "road", "neon", "board", "shutter", "busstop"];
+  const sceneHTML = (kind, text) => {
+    const t = esc(text);
+    const size = text.length < 45 ? "xl" : text.length < 75 ? "lg" : "md";
+    switch (kind) {
+      case "brick": return `<div class="sc sc-brick"><p class="sc-txt ${size}">${t}</p></div>`;
+      case "billboard": return `<div class="sc sc-billboard"><div class="sc-sun"></div><div class="sc-skyline">${Array.from({ length: 9 }, (_, i) => `<i style="--h:${30 + ((i * 37) % 50)}%"></i>`).join("")}</div><div class="sc-board"><p class="sc-txt ${size}">${t}</p></div><div class="sc-legs"><i></i><i></i></div></div>`;
+      case "road": return `<div class="sc sc-road"><div class="sc-sign"><small>NEXT EXIT</small><p class="sc-txt ${size}">${t}</p><span class="sc-arrow">${ico("arrow-up-right")}</span></div><div class="sc-pole"></div></div>`;
+      case "neon": return `<div class="sc sc-neon"><div class="sc-window"><p class="sc-txt ${size}">${t}</p></div></div>`;
+      case "board": return `<div class="sc sc-board2"><small>DEPARTURES · PLATFORM 25</small><p class="sc-txt ${size}">${text.split("").map((c, i) => `<span style="--i:${i}">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("")}</p><small class="sc-time">ON TIME</small></div>`;
+      case "shutter": return `<div class="sc sc-shutter"><p class="sc-txt ${size}">${t}</p><div class="sc-lock"></div></div>`;
+      case "busstop": return `<div class="sc sc-bus"><div class="sc-shelter"><div class="sc-poster"><p class="sc-txt ${size}">${t}</p></div></div><div class="sc-street"></div></div>`;
+    }
+    return "";
+  };
+  OS.affirmScene = sceneHTML;
+
   OS.register("affirm", {
-    users: ONLY, order: 10, name: "Affirmations", title: "Affirmations — for amader bordi", icon: "flower-2", color: "linear-gradient(135deg,#ffd1e8,#b9a3ff)", dock: true, w: 780, h: 640,
+    users: ONLY, order: 10, name: "Affirmations", title: "Affirmations — written on the city", icon: "flower-2", color: "linear-gradient(135deg,#ffd1e8,#b9a3ff)", dock: true, w: 820, h: 660,
     render(body) {
       const all = D.affirmations || [];
       const cats = ["All", ...new Set(all.map((a) => a.cat)), "Saved"];
       let fav = new Set(store.get("pepla-aff-fav", []));
-      let cat = "All", list = all.slice(), i = Math.floor(Date.now() / 86400000) % Math.max(1, all.length);
+      let list = all.slice(), i = Math.floor(Date.now() / 86400000) % Math.max(1, all.length);
       body.innerHTML = `
-        <div class="aff">
+        <div class="aff aff2">
           <div class="aff-cats">${cats.map((c) => `<button class="chip ${c === "All" ? "on" : ""}" data-c="${esc(c)}">${c === "Saved" ? ico("heart") + " " : ""}${esc(c)}</button>`).join("")}</div>
           <div class="aff-stage">
             <button class="aff-nav prev" aria-label="Previous">${ico("chevron-left")}</button>
-            <article class="aff-card"></article>
+            <article class="aff-scene"></article>
             <button class="aff-nav next" aria-label="Next">${ico("chevron-right")}</button>
           </div>
           <div class="aff-actions">
@@ -59,17 +79,17 @@
           </div>
           <div class="aff-count muted"></div>
         </div>`;
-      const card = $(".aff-card", body);
-      const draw = (dir = 0) => {
-        if (!list.length) { card.innerHTML = `<p class="aff-text">Nothing saved yet. Tap the heart on the ones you love.</p>`; $(".aff-count", body).textContent = ""; return; }
+      const stage = $(".aff-scene", body);
+      const draw = (dir = 1) => {
+        if (!list.length) { stage.innerHTML = `<div class="sc sc-brick"><p class="sc-txt lg">Nothing saved yet. Tap the heart on the ones you love.</p></div>`; $(".aff-count", body).textContent = ""; return; }
         i = (i + list.length) % list.length;
-        const a = list[i], [bg, fg] = PASTELS[all.indexOf(a) % PASTELS.length];
-        const keys = Object.keys(DOODLES), k1 = keys[all.indexOf(a) % keys.length], k2 = keys[(all.indexOf(a) * 3 + 2) % keys.length];
-        card.style.setProperty("--bg", bg); card.style.setProperty("--fg", fg);
-        card.innerHTML = `${doodle(k1, "d1")}${doodle(k2, "d2")}${doodle("sparkle", "d3")}<small>${esc(a.cat)}</small><p class="aff-text">${esc(a.text)}</p><span class="aff-sign">— the peplaz</span>`;
-        card.classList.remove("in-l", "in-r"); void card.offsetWidth; card.classList.add(dir < 0 ? "in-l" : "in-r");
+        const a = list[i];
+        const kind = SCENES[all.indexOf(a) % SCENES.length];
+        stage.innerHTML = `${sceneHTML(kind, a.text)}<div class="aff-meta"><small>${esc(a.cat)}</small><span>— the peplaz</span></div>`;
+        stage.classList.remove("walk-l", "walk-r"); void stage.offsetWidth; stage.classList.add(dir < 0 ? "walk-l" : "walk-r");
         $("[data-fav]", body).classList.toggle("primary", fav.has(a.text));
         $(".aff-count", body).textContent = `${i + 1} of ${list.length}`;
+        $(".aff-text-plain", body)?.remove();
       };
       const go = (d) => { sfx("swap"); i += d; draw(d); };
       $(".prev", body).onclick = () => go(-1);
@@ -78,25 +98,26 @@
       $("[data-fav]", body).onclick = () => {
         const a = list[i]; if (!a) return;
         fav.has(a.text) ? fav.delete(a.text) : (fav.add(a.text), OS.confetti(40));
-        store.set("pepla-aff-fav", [...fav]); sfx("pop"); draw();
+        store.set("pepla-aff-fav", [...fav]); sfx("pop"); draw(0);
       };
       $("[data-copy]", body).onclick = () => { const a = list[i]; if (a && navigator.clipboard) navigator.clipboard.writeText(a.text).catch(() => {}); OS.notify("copy", "Copied", "Send it to the peplaz. Or keep it for yourself."); };
       body.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => {
-        sfx("click"); cat = b.dataset.c;
+        sfx("click");
+        const cat = b.dataset.c;
         body.querySelectorAll("[data-c]").forEach((x) => x.classList.toggle("on", x === b));
         list = cat === "All" ? all.slice() : cat === "Saved" ? all.filter((a) => fav.has(a.text)) : all.filter((a) => a.cat === cat);
         i = 0; draw(1);
       }));
       let tx = null;
-      card.addEventListener("touchstart", (e) => (tx = e.touches[0].clientX), { passive: true });
-      card.addEventListener("touchend", (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); tx = null; });
+      stage.addEventListener("touchstart", (e) => (tx = e.touches[0].clientX), { passive: true });
+      stage.addEventListener("touchend", (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); tx = null; });
       draw(1);
     },
   });
 
   /* ================= BELATED.APP ================= */
   OS.register("belated", {
-    users: ONLY, order: 11, name: "Belated.app", title: "Belated — order #PEPLA-0811-25", icon: "package-check", color: "linear-gradient(135deg,#ffd6a5,#ff8fab)", dock: true, w: 600, h: 640,
+    users: ONLY, order: 11, keepBadge: true, name: "Belated.app", title: "Belated — order #PEPLA-0811-25", icon: "package-check", color: "linear-gradient(135deg,#ffd6a5,#ff8fab)", dock: true, w: 600, h: 640,
     render(body) {
       const steps = D.belatedSteps || [];
       body.innerHTML = `
@@ -114,6 +135,7 @@
         </div>`;
       body.querySelectorAll(".bel-steps li").forEach((li, k) => setTimeout(() => { li.classList.add("done"); sfx("pop"); }, 500 + k * 450));
       $(".bel-confirm", body).onclick = () => {
+        OS.setBadge("belated", null);
         OS.confetti(280, true);
         OS.dialog({
           icon: "heart-handshake", title: "Delivered. Finally.", sound: "unlock",

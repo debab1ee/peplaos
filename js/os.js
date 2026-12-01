@@ -206,6 +206,7 @@
     }
     sfx("open");
     OS.opened.add(id);
+    if (OS.badges[id] != null && !app.keepBadge) OS.setBadge(id, null);
     const w = el("div", "win");
     const vw = innerWidth, vh = innerHeight;
     const W = Math.min(app.w || 640, vw - 40), H = Math.min(app.h || 460, vh - 140);
@@ -292,7 +293,10 @@
     dock.innerHTML = "";
     Object.values(OS.apps).filter((a) => a.dock && OS.forUser(a)).sort((x, y) => (x.order || 50) - (y.order || 50)).forEach((a) => {
       if (a.sepBefore) dock.appendChild(el("div", "dock-sep"));
-      const b = el("button", "dock-item", `<div class="ico" style="background:${a.color || "#fff"}">${ico(a.icon)}</div><div class="tip">${esc(a.name)}</div>`);
+      const art = window.appIconHTML && window.appIconHTML(a);
+      const b = el("button", "dock-item", art
+        ? `<div class="ico art">${art}</div><div class="tip">${esc(a.name)}</div>`
+        : `<div class="ico" style="background:${a.color || "#fff"}">${ico(a.icon)}</div><div class="tip">${esc(a.name)}</div>`);
       b.dataset.app = a.id;
       b.onclick = () => {
         const now = Date.now();
@@ -304,6 +308,18 @@
         OS.open(a.id);
       };
       dock.appendChild(b);
+    });
+  }
+  // red notification badges on dock icons
+  OS.badges = {};
+  OS.setBadge = (id, v) => { if (v == null) delete OS.badges[id]; else OS.badges[id] = v; drawBadges(); };
+  function drawBadges() {
+    document.querySelectorAll(".dock-item").forEach((b) => {
+      let s = b.querySelector(".badge");
+      const v = OS.badges[b.dataset.app];
+      if (v == null) { if (s) s.remove(); return; }
+      if (!s) { s = el("span", "badge"); b.appendChild(s); }
+      s.textContent = v;
     });
   }
   function updateDock() {
@@ -612,7 +628,10 @@
     $("#dd-about").textContent = (D.about && D.about.title) || "About This Mac";
     $("#mb-cgpa").innerHTML = D.badge ? `${ico(D.badge.icon)} ${esc(D.badge.text)}` : "";
     $("#dd-user").textContent = name;
+    OS.badges = { messages: (D.friends || []).length, wrapped: "NEW" };
+    if (D.belated) OS.badges.belated = 1;
     buildDock();
+    drawBadges();
     buildDesktop();
     OS.confetti(160, true);
     (D.welcome || []).forEach((w) => setTimeout(() => OS.notify(w.icon, OS.fill(w.title), OS.fill(w.text), 6500), w.at || 1000));

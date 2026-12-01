@@ -982,3 +982,106 @@ body[data-profile="chullu"] .ph-nav .ico-svg, body[data-profile="chullu"] .ph-he
 .sp-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .sp-player .btn { flex: none; }
 .sp { position: relative; }
+
+/* =========================================================
+   AFFIRMATIONS — written on the city
+   ========================================================= */
+.aff2 { background: linear-gradient(160deg, #f3efff, #ffeef6); }
+.aff-scene { position: relative; flex: 1; align-self: stretch; border-radius: 22px; overflow: hidden; box-shadow: 0 14px 40px rgba(60,30,120,.22); display: flex; flex-direction: column; }
+.aff-scene.walk-r { animation: walkR .5s cubic-bezier(.2,.9,.3,1.1); } .aff-scene.walk-l { animation: walkL .5s cubic-bezier(.2,.9,.3,1.1); }
+@keyframes walkR { from { transform: translateX(60px); opacity: 0; } } @keyframes walkL { from { transform: translateX(-60px); opacity: 0; } }
+.aff-meta { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,.8); text-shadow: 0 1px 3px rgba(0,0,0,.6); z-index: 3; pointer-events: none; }
+.aff-meta small { font-weight: 800; letter-spacing: 2px; text-transform: uppercase; } .aff-meta span { font-family: var(--hand); font-size: 18px; }
+.sc { position: relative; flex: 1; display: grid; place-items: center; padding: 30px; overflow: hidden; }
+.sc-txt { margin: 0; text-align: center; max-width: 560px; line-height: 1.15; }
+.sc-txt.xl { font-size: clamp(30px, 5vw, 50px); } .sc-txt.lg { font-size: clamp(24px, 3.8vw, 38px); } .sc-txt.md { font-size: clamp(19px, 3vw, 29px); }
+
+/* 1. brick wall, stencil paint */
+.sc-brick { background-color: #9c4a32;
+  background-image: linear-gradient(335deg, rgba(0,0,0,.18) 23px, transparent 23px), linear-gradient(155deg, rgba(255,255,255,.06) 23px, transparent 23px), linear-gradient(335deg, rgba(0,0,0,.18) 23px, transparent 23px), linear-gradient(155deg, rgba(255,255,255,.06) 23px, transparent 23px);
+  background-size: 58px 58px; background-position: 0 2px, 4px 35px, 29px 31px, 34px 6px; }
+.sc-brick::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 27px, rgba(230,215,200,.35) 27px 29px), radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0,0,0,.45)); }
+.sc-brick .sc-txt { position: relative; font-family: "Stardos Stencil", var(--font); font-weight: 700; color: #f4efe6; text-transform: uppercase; letter-spacing: 1px; transform: rotate(-2deg); text-shadow: 2px 2px 0 rgba(0,0,0,.15); mix-blend-mode: screen; }
+
+/* 2. rooftop billboard at sunset */
+.sc-billboard { background: linear-gradient(180deg, #ff7e5f 0%, #feb47b 45%, #ffd6a5 70%); align-items: start; padding-top: 34px; }
+.sc-sun { position: absolute; width: 140px; height: 140px; border-radius: 50%; background: #fff3c4; bottom: 18%; right: 12%; box-shadow: 0 0 60px #fff3c4; }
+.sc-skyline { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; display: flex; align-items: flex-end; gap: 4px; padding: 0 4px; }
+.sc-skyline i { flex: 1; height: var(--h); background: #3d2c4a; border-radius: 3px 3px 0 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); background-image: radial-gradient(#ffd166 1.5px, transparent 2px); background-size: 12px 14px; background-position: 4px 6px; }
+.sc-board { position: relative; z-index: 1; background: #fffdf7; border: 10px solid #2b2b2b; border-radius: 4px; padding: 20px 26px; width: min(560px, 90%); box-shadow: 0 16px 30px rgba(0,0,0,.35); }
+.sc-board .sc-txt { font-family: "Overpass", var(--font); font-weight: 800; color: #1f1f1f; letter-spacing: -.5px; }
+.sc-legs { position: absolute; z-index: 0; bottom: 30%; left: 50%; transform: translateX(-50%); width: min(420px, 70%); display: flex; justify-content: space-between; }
+.sc-legs i { width: 10px; height: 60px; background: #2b2b2b; }
+
+/* 3. road sign */
+.sc-road { background: linear-gradient(180deg, #8ecae6 0%, #cde9f6 70%, #a7c957 70%, #6a994e 100%); }
+.sc-sign { position: relative; z-index: 1; background: #00704a; border: 5px solid #fff; outline: 4px solid #00704a; border-radius: 14px; padding: 16px 26px 18px; color: #fff; width: min(560px, 88%); box-shadow: 0 12px 24px rgba(0,0,0,.25); }
+.sc-sign small { font-family: "Overpass", var(--font); font-weight: 800; letter-spacing: 3px; font-size: 12px; background: #ffd60a; color: #1b1b1b; padding: 2px 10px; border-radius: 4px; }
+.sc-sign .sc-txt { font-family: "Overpass", var(--font); font-weight: 800; text-align: left; margin-top: 10px; }
+.sc-arrow { position: absolute; top: 12px; right: 16px; font-size: 34px; }
+.sc-pole { position: absolute; bottom: 0; left: 50%; width: 14px; height: 45%; background: linear-gradient(90deg, #9aa1ab, #e5e7eb, #9aa1ab); transform: translateX(-50%); }
+
+/* 4. neon sign in a cafe window */
+.sc-neon { background: radial-gradient(ellipse at 50% 30%, #2a1a40, #0b0613 75%); }
+.sc-window { border: 3px solid #3b2a55; border-radius: 16px; padding: 30px 26px; width: min(580px, 92%); background: linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,0)); }
+.sc-neon .sc-txt { font-family: var(--hand); font-weight: 600; color: #ffd6f5; text-shadow: 0 0 4px #fff, 0 0 10px #ff4fd8, 0 0 24px #ff4fd8, 0 0 48px #c026d3; animation: neonOn 1.4s ease-out; }
+@keyframes neonOn { 0%, 18%, 22%, 60% { opacity: 1; } 20%, 58% { opacity: .2; } 0% { opacity: 0; } }
+
+/* 5. station departures board (flip letters) */
+.sc-board2 { background: #121212; color: #ffd60a; font-family: var(--mono); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.sc-board2 small { letter-spacing: 3px; font-size: 12px; color: #9ca3af; }
+.sc-board2 .sc-time { color: #4ade80; }
+.sc-board2 .sc-txt { font-family: var(--mono); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; line-height: 1.5; background: #1c1c1c; padding: 16px 18px; border-radius: 6px; box-shadow: inset 0 0 0 1px #2a2a2a; }
+.sc-board2 .sc-txt.xl { font-size: clamp(22px, 3.6vw, 34px); } .sc-board2 .sc-txt.lg { font-size: clamp(18px, 3vw, 27px); } .sc-board2 .sc-txt.md { font-size: clamp(15px, 2.4vw, 21px); }
+.sc-board2 .sc-txt span { display: inline-block; animation: flip .5s calc(var(--i) * 18ms) backwards; }
+@keyframes flip { 0% { transform: rotateX(90deg); color: #fff; } 60% { transform: rotateX(-20deg); } }
+
+/* 6. rolled-down shop shutter with graffiti */
+.sc-shutter { background: repeating-linear-gradient(180deg, #9ca3af 0 10px, #6b7280 10px 12px, #d1d5db 12px 14px); }
+.sc-shutter::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0,0,0,.35)); }
+.sc-shutter .sc-txt { position: relative; z-index: 1; font-family: "Permanent Marker", var(--hand); color: #ff4fa3; transform: rotate(-4deg); text-shadow: 3px 3px 0 #1d1d1d, -1px -1px 0 #ffd60a; }
+.sc-lock { position: absolute; z-index: 1; bottom: 18px; left: 50%; width: 40px; height: 14px; border-radius: 4px; background: #374151; transform: translateX(-50%); }
+
+/* 7. bus-stop lightbox poster */
+.sc-bus { background: linear-gradient(180deg, #1e1b4b 0%, #312e81 60%, #1f2937 60%); }
+.sc-shelter { position: relative; z-index: 1; border: 6px solid #9ca3af; border-top-width: 18px; border-radius: 6px; padding: 10px; background: rgba(255,255,255,.08); width: min(470px, 82%); }
+.sc-poster { background: linear-gradient(160deg, #ffe5ec, #e9d5ff); border-radius: 4px; padding: 30px 22px; box-shadow: 0 0 40px rgba(233,213,255,.7); }
+.sc-poster .sc-txt { font-family: "Overpass", var(--font); font-weight: 800; color: #4c1d95; }
+.sc-street { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: repeating-linear-gradient(90deg, transparent 0 60px, #fbbf24 60px 100px) center 70% / 100% 4px no-repeat; }
+
+/* desktop widget: a tiny brick wall */
+.aff-widget { background-color: #9c4a32; background-image: repeating-linear-gradient(0deg, transparent 0 15px, rgba(230,215,200,.35) 15px 16px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(230,215,200,.25) 31px 32px); color: #f4efe6; }
+.aff-widget p { font-family: "Stardos Stencil", var(--font); font-weight: 700; text-transform: uppercase; font-size: 17px; line-height: 1.2; }
+.sc-billboard { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.sc-billboard .sc-legs { position: relative; bottom: auto; left: auto; transform: none; z-index: 1; margin-top: -2px; }
+.sc-billboard .sc-legs i { height: 70px; }
+
+/* =========================================================
+   Illustrated dock icons + badges
+   ========================================================= */
+.dock-item .ico.art { background: none !important; box-shadow: none; padding: 0; overflow: visible; }
+.app-art { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 5px rgba(0,0,0,.28)); }
+.pi { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 3px 5px rgba(0,0,0,.28)); }
+.pi-photos { border-radius: 13px; background: linear-gradient(#ffffff, #e9e9ee); }
+.pi-photos img { position: absolute; width: 64%; height: 64%; object-fit: cover; border: 3px solid #fff; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,.3); }
+.pi-photos img:first-child { top: 10%; left: 8%; transform: rotate(-9deg); }
+.pi-photos img:last-child { bottom: 8%; right: 8%; transform: rotate(7deg); }
+.pi-vinyl { border-radius: 13px; overflow: hidden; background: #1a0f1a; }
+.pi-vinyl i { position: absolute; top: 12%; right: -18%; width: 76%; height: 76%; border-radius: 50%; background: repeating-radial-gradient(circle, #111 0 1.5px, #2a2a2a 1.5px 3px); }
+.pi-vinyl i::after { content: ""; position: absolute; inset: 38%; border-radius: 50%; background: #ff5f7e; }
+.pi-vinyl img { position: absolute; top: 12%; left: 8%; width: 70%; height: 76%; object-fit: cover; border-radius: 4px; box-shadow: 3px 0 6px rgba(0,0,0,.5); }
+.pi-live { border-radius: 13px; overflow: hidden; }
+.pi-live img { width: 100%; height: 100%; object-fit: cover; }
+.pi-live::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,111,216,.25), rgba(56,19,194,.55)); }
+.pi-live span { position: absolute; z-index: 1; right: 6%; bottom: 6%; width: 42%; height: 42%; border-radius: 50%; background: #fff; color: #3813c2; display: grid; place-items: center; font-size: 15px; }
+.pi-msgs .app-art { filter: none; }
+.pi-faces { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); display: flex; }
+.pi-faces b { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #fff; margin-left: -4px; display: grid; place-items: center; color: #fff; font-size: 6.5px; font-weight: 800; }
+.pi-faces b:first-child { margin-left: 0; }
+.pi-faces b .ico-svg { font-size: 8px; }
+.dock-item .badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #ff3b30; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.3); border: 1.5px solid rgba(255,255,255,.9); z-index: 2; pointer-events: none; }
+.dock-item:hover .badge { transform: translateY(-6px); }
+@media (max-width: 700px) { .pi-faces b { width: 12px; height: 12px; font-size: 5px; } .pi-live span { font-size: 11px; } .dock-item .badge { min-width: 17px; height: 17px; font-size: 10px; } }
+/* hover wiggles */
+.dock-item:hover .ico.art { animation: iconHop .5s ease; }
+@keyframes iconHop { 30% { transform: scale(1.35) translateY(-8px) rotate(-4deg); } 60% { transform: scale(1.35) translateY(-6px) rotate(3deg); } 100% { transform: scale(1.35) translateY(-6px); } }

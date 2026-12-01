@@ -29,6 +29,12 @@
   check("desktop shows after login", await until(() => !document.querySelector("#desktop").classList.contains("hidden")));
   check("theme matches the profile", document.body.dataset.profile === who);
   check("menu says this person's About", document.querySelector("#dd-about").textContent === P.about.title);
+  await sleep(300);
+  const badge = (id) => (document.querySelector(`.dock-item[data-app="${id}"] .badge`) || {}).textContent;
+  check("badges: Messages shows unread chats, Wrapped says NEW", badge("messages") === String(P.friends.length) && badge("wrapped") === "NEW");
+  if (who === "chullu") check("badges: Belated.app waits for delivery", badge("belated") === "1");
+  check("every dock icon is illustrated", [...document.querySelectorAll(".dock-item .ico")].every((i) => i.classList.contains("art")));
+  check("photo icons load", [...document.querySelectorAll(".dock-item .pi img")].every((im) => im.complete && im.naturalWidth > 0));
 
   // ---- every app for this person ----
   const mine = Object.keys(OS.apps).filter((id) => OS.forUser(OS.apps[id]));
@@ -45,6 +51,7 @@
   await sleep(1500);
   document.querySelectorAll(".win-body").forEach((b) => { if (b.textContent.includes("has crashed")) crashed.push(b.closest(".win").querySelector(".win-title").textContent); });
   check("every app opens without crashing", !crashed.length, crashed.join(", "));
+  check("badges clear once opened", !badge("messages") && !badge("wrapped"));
   await sleep(1200); // late notifications
   const unrendered = [...new Set([...document.querySelectorAll("i[data-lucide]")].map((i) => i.dataset.lucide))];
   check("every icon renders", !unrendered.length, unrendered.join(", "));
@@ -92,8 +99,8 @@
     check("trash shows only the embarrassing album", OS.trashItems.length > 0 && !OS.photos.some((p) => OS.trashItems.some((t) => t.file === p.file)));
   } else {
     const aw = OS.windows.get("affirm");
-    const t1 = aw.querySelector(".aff-text").textContent; aw.querySelector(".aff-nav.next").click(); await sleep(50);
-    check("affirmations: next card changes", aw.querySelector(".aff-text").textContent !== t1);
+    const t1 = aw.querySelector(".sc-txt").textContent; aw.querySelector(".aff-nav.next").click(); await sleep(50);
+    check("affirmations: next card changes", aw.querySelector(".sc-txt").textContent !== t1);
     const sw = OS.windows.get("scanner");
     sw.querySelector(".ks-food").click(); await sleep(1000);
     check("scanner: luchi is not for bordi", /Not for bordi/.test(sw.querySelector(".ks-out").textContent));
