@@ -609,6 +609,7 @@
     desk.classList.remove("hidden");
     $("#mb-user").innerHTML = `${ico("user")} ${esc(name)}`;
     $("#mb-logo").innerHTML = ico(D.logo || "seal");
+    $("#dd-about").textContent = (D.about && D.about.title) || "About This Mac";
     $("#mb-cgpa").innerHTML = D.badge ? `${ico(D.badge.icon)} ${esc(D.badge.text)}` : "";
     $("#dd-user").textContent = name;
     buildDock();

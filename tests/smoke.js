@@ -28,6 +28,7 @@
   pin.value = " " + P.password.value.toUpperCase() + " "; submit();
   check("desktop shows after login", await until(() => !document.querySelector("#desktop").classList.contains("hidden")));
   check("theme matches the profile", document.body.dataset.profile === who);
+  check("menu says this person's About", document.querySelector("#dd-about").textContent === P.about.title);
 
   // ---- every app for this person ----
   const mine = Object.keys(OS.apps).filter((id) => OS.forUser(OS.apps[id]));
