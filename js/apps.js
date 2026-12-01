@@ -939,7 +939,7 @@
     chullu: [
       ["affirm", "an affirmation, just for you"],
       ["borahae", "turn everything purple"],
-      ["suga", "bias check"],
+      ["suga", "your husband"],
       ["goodmorning", "say it to the peplaz (they won't reply)"],
       ["roast punnu", "the only person we roast"],
       ["scan <food>", "is it safe for bordi? e.g. scan luchi"],
@@ -1009,10 +1009,10 @@
         pecho: () => `Tumi aro matlami koro pecho.`,
         },
         chullu: {
-        neofetch: () => `<span class="cyn">  PeplaOS 25  </span>   ${esc(u)}@PeplaOS\n                 OS: PeplaOS 25 "Borahae" (belated)\n                 Uptime: 25 years (since 8 Nov)\n                 Shell: peplaz-sh (bordi edition)\n                 CPU: Roast Engine M2 Pro Max\n                 Audio: resident singer\n                 Diet: gluten-free, dairy-free\n                 Bias: Suga`,
+        neofetch: () => `<span class="cyn">  PeplaOS 25  </span>   ${esc(u)}@PeplaOS\n                 OS: PeplaOS 25 "Borahae" (belated)\n                 Uptime: 25 years (since 8 Nov)\n                 Shell: peplaz-sh (bordi edition)\n                 CPU: Roast Engine M2 Pro Max\n                 Audio: resident singer\n                 Diet: gluten-free, dairy-free\n                 Husband: Min Yoongi`,
         affirm: () => { sfx("magic"); return `<span class="cyn">${esc(rand(D.affirmations).text)}</span>`; },
         borahae: () => { OS.borahae && OS.borahae(); return `<span class="cyn">borahae. I purple you.</span>`; },
-        suga: () => `bias: <span class="yel">Min Yoongi</span> (SUGA / Agust D)\nbias-wrecker: none detected. loyal.`,
+        suga: () => `husband: <span class="yel">Min Yoongi</span> (SUGA / Agust D)\nother husbands: none detected. loyal.`,
         goodmorning: () => { sfx("notify"); return `good morning beautiful peplaz\n<span class="muted">(sent. 0 replies. as usual. we love you.)</span>`; },
         kdrama: () => { setTimeout(() => OS.open("splus"), 300); return "one more episode? opening Sristi+… (you have office tomorrow)"; },
         sleep: () => `<span class="yel">go to sleep, Sristi.</span> the fic will still be there. we checked.`,

@@ -158,10 +158,13 @@ window.PEPLA_PROFILES.chullu = {
   // ---- Purple Room (BTS) — official uploads only, never lyrics ------------
   btsVideos: [
     { id: "a4YwJCZRh5M", title: "Run BTS (달려라 방탄)", sub: "BTS · Proof (official audio)" },
+    { id: "qGjAWJ2zWWI", title: "Daechwita (대취타)", sub: "Agust D · her husband" },
+    { id: "iy9qZR_OGa0", title: "Haegeum (해금)", sub: "Agust D · her husband, again" },
+    { id: "xEeFrLSkMm8", title: "Spring Day (봄날)", sub: "BTS · Official MV" },
+    { id: "gdZLi9oWNZg", title: "Dynamite", sub: "BTS · Official MV" },
+    { id: "WMweEpGlu_U", title: "Butter", sub: "BTS · Official MV" },
     { id: "YkUfnufGOB0", title: "SWIM — live in the studio", sub: "BTS: THE RETURN · Netflix" },
-    { id: "QV7lClfeYNY", title: "SWIM + 2.0 at the Guggenheim", sub: "The Tonight Show" },
   ],
-  btsMvLink: "https://www.youtube.com/watch?v=KxC6MFtbxPM",
   // Freely licensed photos from Wikimedia Commons (credit shown in the app)
   btsHero: {
     img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/BTS_for_Dispatch_White_Day_Special%2C_27_February_2019_01.jpg/960px-BTS_for_Dispatch_White_Day_Special%2C_27_February_2019_01.jpg",

@@ -144,9 +144,9 @@
           <section class="pr-bias">
             ${D.sugaPhoto ? `<figure class="pr-suga"><img src="${D.sugaPhoto.img}" alt="Suga" loading="lazy" /><a href="${esc(D.sugaPhoto.page)}" target="_blank" rel="noopener">${esc(D.sugaPhoto.credit)}</a></figure>` : `<div class="pr-bias-badge">${ico("crown")}</div>`}
             <div>
-              <h3>Bias: Min Yoongi</h3>
-              <p>SUGA. Agust D. Rapper, producer, songwriter, and the reason she will not be taking questions right now.</p>
-              <div class="pr-tags"><span>Bias-wrecker: none (loyal)</span><span>Status: forever</span><span>Opening act: Sristi Live (pending)</span></div>
+              <h3>Husband: Min Yoongi</h3>
+              <p>SUGA. Agust D. Rapper, producer, songwriter, and her husband. She will not be taking questions right now.</p>
+              <div class="pr-tags"><span>Other husbands: none (loyal)</span><span>Status: married, forever</span><span>Opening act: Sristi Live (pending)</span></div>
             </div>
           </section>
         </div>`;
