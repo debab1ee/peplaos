@@ -104,6 +104,24 @@
     check("desktop: affirmation + good morning widgets", document.querySelector(".aff-widget") && document.querySelectorAll(".gm-g i.on").length === P.goodMorningDays.length);
   }
 
+  // ---- new apps ----
+  OS.close("wrapped"); await sleep(250);          // slides auto-advance, so start fresh
+  const ww = OS.open("wrapped");
+  check("wrapped: opens on slide 1 with real stats", ww && ww.querySelectorAll(".wr-bars-top i").length === 10 && /group chat/i.test(ww.textContent));
+  ww.querySelector(".wr-r").click(); await sleep(100);
+  check("wrapped: slide 2 shows the message count", ww.textContent.includes(P.wrapped.messages.toLocaleString("en-IN")));
+  const bw2 = OS.windows.get("brainrot");
+  check("brainrot: this person's own deck", bw2 && bw2.querySelector(".card .nm").textContent === P.cards[0].name);
+  if (who === "chullu") {
+    const tw = OS.windows.get("tarot");
+    tw.querySelectorAll(".tt-card").forEach((c) => c.click()); await sleep(50);
+    check("tarot: three cards turn over", tw.querySelectorAll(".tt-card.flip").length === 3);
+    check("photobooth: ready, asks before using the camera", !!OS.windows.get("booth").querySelector(".pb-start"));
+    const yw = OS.windows.get("yarn");
+    yw.querySelector("[data-pattern]").click(); await sleep(50);
+    check("yarn studio: granny square of the day", !yw.querySelector(".ys-pattern").classList.contains("hidden") && yw.querySelectorAll(".ys-steps li").length === 4);
+  }
+
   check("no horizontal page scroll", document.documentElement.scrollWidth <= innerWidth);
 
   const failed = results.filter((r) => !r.ok);

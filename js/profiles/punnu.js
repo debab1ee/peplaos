@@ -8,12 +8,12 @@ window.PEPLA_PROFILES.punnu = {
   id: "punnu",
   birthdayBoy: "Punnu",
   age: 25,
-  cgpa: "9.17",        // IIM Mumbai, as announced in the group chat
+  cgpa: "9.28",        // IIM Mumbai, as announced in the group chat
 
   // Login screen card
   card: { name: "Punnu", sub: "25 · 26 Nov", photo: "WhatsApp Image 2026-11-23 at 15.55.37 (14).jpeg" },
   logo: "seal",                                   // menu bar logo
-  badge: { icon: "graduation-cap", text: "CGPA 9.17" }, // menu bar badge
+  badge: { icon: "graduation-cap", text: "CGPA 9.28" }, // menu bar badge
 
   // Login "user accounts" — all his names. Whichever he picks, the OS calls him that.
   nicknames: [
@@ -32,7 +32,7 @@ window.PEPLA_PROFILES.punnu = {
     hint: "tomar firstborn",
     wrong: [
       "Wrong. Fine, here it is: {pw}",
-      "It's literally {pw}. IIM topper, CGPA 9.17, can't remember his own firstborn.",
+      "It's literally {pw}. IIM topper, CGPA 9.28, can't remember his own firstborn.",
     ],
   },
 
@@ -91,7 +91,7 @@ window.PEPLA_PROFILES.punnu = {
     body: [
       "If you're reading this, you clicked through an entire fake operating system for us. That's the most effort you've put into anything since your last Succession rewatch.",
       "We roast you because we love you. Mostly the second part. Sometimes the first.",
-      "25 years of chaos, seals, fine wine and a 9.17 CGPA, and somehow still humble enough to hang out with us. The peplaz agency has been running since 2019 and you are still our best client. Thank you for being our peplapig.",
+      "25 years of chaos, seals, fine wine and a 9.28 CGPA, and somehow still humble enough to hang out with us. The peplaz agency has been running since 2019 and you are still our best client. Thank you for being our peplapig.",
       "Happy birthday. Ghoti bekiye debo if you cry.",
     ],
     signoff: "— gunnu, munnu, chullu (peplaz / ds³ / peplapigs)",
@@ -106,7 +106,7 @@ window.PEPLA_PROFILES.punnu = {
       ["Chip", "Peplapig M1 (0.5 brain cells)"],
       ["Memory", "100% Succession quotes"],
       ["Graphics", "Beer Goggles Pro"],
-      ["Education", "IIM Mumbai, CGPA 9.17 (topper)"],
+      ["Education", "IIM Mumbai, CGPA 9.28 (topper)"],
       ["Palate", "Wine connoisseur (self-certified)"],
       ["Support", "peplaz agency, since 2019"],
       ["Serial", "PEPLA-PIG-DS3-0025"],
@@ -136,7 +136,7 @@ window.PEPLA_PROFILES.punnu = {
   // ---- Brainrot.app trading cards ---------------------------------------
   cards: [
     { name: "Punnurino Sealini", art: ["seal", "beer"], rarity: "BIRTHDAY LEGENDARY", who: "punnu",
-      stats: { Aura: "9000", CGPA: "9.17", "Wine palate": "Sommelier", Rizz: "??" },
+      stats: { Aura: "9000", CGPA: "9.28", "Wine palate": "Sommelier", Rizz: "??" },
       move: "Pune Palta Punnu — flips the whole room. 100% crit." },
     { name: "Tung Tung Tung Gunnu", art: ["tree-pine", "hammer"], rarity: "RARE", who: "gunnu",
       stats: { Aura: "6900", Bullying: "MAX", Sleep: "0", Rizz: "mid" },
@@ -153,5 +153,15 @@ window.PEPLA_PROFILES.punnu = {
   ],
 
   // How many different apps he must open before Top Secret unlocks
+  // ---- Peplaz Wrapped (real stats from the group chat export, Apr–Jul 2026) ----
+  wrapped: {
+    messages: 5773, rank: 2, groupTotal: 20703, from: "02 Apr", to: "26 Jul 2026", daysActive: 116, totalDays: 117,
+    topPhrases: ["yes", "hyaa", "hmmm", "yess", "yas"],
+    media: { stickers: 930, photos: 158, voiceNotes: 169, videos: 49 },
+    peakHour: 22, busiestDay: "13 May", busiestDayCount: 367, mostMentioned: "Gunnu",
+    lateNight: 453, goodMornings: 38, loveYous: 9, laughs: 49,
+    personality: { title: "The Sticker Lord", text: "930 stickers in four months. Words are for people with fewer stickers. Also: hyaa." },
+  },
+
   appsToUnlock: 6,
 };

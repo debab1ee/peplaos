@@ -365,11 +365,14 @@
             </div>
             <div class="ys-colors">${colors.map((c) => `<button class="ys-col ${c === color ? "on" : ""}" data-col="${c}" style="background:${c}" aria-label="colour ${c}"></button>`).join("")}</div>
             <div class="ys-tools">
+              <button class="chip" data-pattern>${ico("sparkles")} Pattern of the day</button>
               <button class="chip" data-clear>${ico("eraser")} Clear</button>
               <button class="chip on" data-save>${ico("download")} Save</button>
             </div>
           </div>
-          <div class="ys-canvas"><canvas></canvas><div class="ys-hint">draw something, bordi. or stamp a granny square.</div></div>
+          <div class="ys-canvas"><canvas></canvas><div class="ys-hint">draw something, bordi. or stamp a granny square.</div>
+            <aside class="ys-pattern hidden"></aside>
+          </div>
         </div>`;
       const wrap = $(".ys-canvas", body), cv = $("canvas", wrap), cx = cv.getContext("2d");
       let W = 0, H = 0;
@@ -422,6 +425,36 @@
       cv.addEventListener("pointerup", stop); cv.addEventListener("pointercancel", stop);
       body.querySelectorAll("[data-tool]").forEach((b) => (b.onclick = () => { sfx("click"); tool = b.dataset.tool; body.querySelectorAll("[data-tool]").forEach((x) => x.classList.toggle("on", x === b)); }));
       body.querySelectorAll("[data-col]").forEach((b) => (b.onclick = () => { sfx("click"); color = b.dataset.col; body.querySelectorAll("[data-col]").forEach((x) => x.classList.toggle("on", x === b)); }));
+      // ---- Granny Square of the Day: same pattern all day, new one tomorrow ----
+      const YARNS = [["Lavender", "#b39ddb"], ["Borahae purple", "#7c4dff"], ["Blush", "#f8bbd0"], ["Rose", "#e05780"], ["Mint", "#95d5b2"], ["Sea glass", "#38a3a5"], ["Butter", "#ffe08a"], ["Marigold", "#ffb703"], ["Cream", "#fff3e0"], ["Cocoa", "#8d6e63"], ["Sky", "#90caf9"], ["Coral", "#ff8a65"]];
+      const today = Math.floor(Date.now() / 86400000);
+      const seeded = (k) => { const x = Math.sin(today * 9301 + k * 49297) * 233280; return x - Math.floor(x); };
+      const pick = []; for (let k = 0; pick.length < 4; k++) { const y = YARNS[Math.floor(seeded(k) * YARNS.length)]; if (!pick.includes(y)) pick.push(y); }
+      const names = ["Sristi's Sunday", "Borahae Bloom", "Belated Blossom", "Bordi's Comfort", "Midnight Chapter", "Good Morning Square", "Second Lead Stripes"];
+      const patName = names[today % names.length];
+      const preview = () => `<svg viewBox="0 0 100 100" class="ys-prev">${pick.slice().reverse().map(([, c], k) => { const r = 46 - k * 11; return `<rect x="${50 - r}" y="${50 - r}" width="${r * 2}" height="${r * 2}" rx="3" fill="${c}"/><rect x="${52 - r}" y="${52 - r}" width="${r * 2 - 4}" height="${r * 2 - 4}" rx="2" fill="none" stroke="rgba(0,0,0,.25)" stroke-dasharray="3 3"/>`; }).join("")}</svg>`;
+      const panel = $(".ys-pattern", body);
+      panel.innerHTML = `
+        <header><small>Granny Square of the Day</small><b>${esc(patName)}</b><button class="ys-x" aria-label="Close">${ico("x")}</button></header>
+        ${preview()}
+        <ul class="ys-yarns">${pick.map(([nm, c], k) => `<li><i style="background:${c}"></i>Colour ${k + 1}: ${esc(nm)}</li>`).join("")}</ul>
+        <ol class="ys-steps">
+          <li><b>Round 1 (${esc(pick[0][0])}):</b> magic ring, ch 3 (counts as dc), 2 dc in ring. *Ch 2, 3 dc in ring* 3 times. Ch 2, sl st to top of ch 3. Fasten off.</li>
+          <li><b>Round 2 (${esc(pick[1][0])}):</b> join in any ch-2 corner. Ch 3, 2 dc, ch 2, 3 dc in the same corner. (3 dc, ch 2, 3 dc) in each remaining corner. Sl st to join.</li>
+          <li><b>Round 3 (${esc(pick[2][0])}):</b> corners as before, plus 3 dc in the side space between corners.</li>
+          <li><b>Round 4 (${esc(pick[3][0])}):</b> corners as before, 3 dc in each side space. Finish with a round of sc. Weave in ends while watching one (1) episode.</li>
+        </ol>
+        <p class="muted">US terms · hook size to match your yarn · made with love by the peplaz</p>
+        <button class="btn primary ys-stamp-today">${ico("square")} Stamp it on the canvas</button>`;
+      $("[data-pattern]", body).onclick = () => { sfx("pop"); panel.classList.toggle("hidden"); };
+      $(".ys-x", panel).onclick = () => { sfx("click"); panel.classList.add("hidden"); };
+      $(".ys-stamp-today", panel).onclick = () => {
+        $(".ys-hint", body).classList.add("gone");
+        const x = W / 2, y = H / 2;
+        pick.slice().reverse().forEach(([, c], k) => { const r = 60 - k * 14; cx.fillStyle = c; cx.fillRect(x - r, y - r, r * 2, r * 2); cx.strokeStyle = "rgba(0,0,0,.22)"; cx.setLineDash([4, 3]); cx.lineWidth = 2; cx.strokeRect(x - r + 3, y - r + 3, r * 2 - 6, r * 2 - 6); cx.setLineDash([]); });
+        panel.classList.add("hidden"); sfx("magic");
+      };
+
       $("[data-clear]", body).onclick = () => { sfx("minimize"); cx.fillStyle = "#fffaf3"; cx.fillRect(0, 0, W, H); };
       $("[data-save]", body).onclick = () => {
         const a = document.createElement("a");

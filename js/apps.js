@@ -756,7 +756,7 @@
           "> reading palm............. sticky (beer?)",
           "> Succession watch hours... concerning",
           "> wine palate.............. refined (self-certified)",
-          "> CGPA..................... 9.17, he will mention it",
+          "> CGPA..................... 9.28, he will mention it",
           "> aura reading............. +9000 (seal-boosted)",
           "> consulting tralalero tralala...",
           "> consulting the peplaz agency (est. 2019)...",
@@ -890,7 +890,6 @@
 
   /* ================= BRAINROT CARDS ================= */
   OS.register("brainrot", {
-    users: ["punnu"],
     name: "Brainrot.app", title: "Brainrot Trading Cards — Peplaz Edition", icon: "brain", color: "linear-gradient(#ffe259,#ffa751)", dock: true, w: 760, h: 560,
     render(body) {
       body.innerHTML = `<div class="cards"></div>`;

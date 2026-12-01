@@ -157,7 +157,7 @@ window.PEPLA_PROFILES.chullu = {
   roasts: {
     Punnu: [
       "Punnu has watched Succession 14 times and still thinks he's Kendall. He's Greg.",
-      "IIM topper with a 9.17 CGPA, and he still can't choose between nonta and meetha.",
+      "IIM topper with a 9.28 CGPA, and he still can't choose between nonta and meetha.",
       "His hair has a skincare routine. His sleep schedule does not.",
       "Two glasses of wine and he starts a TED talk about how much he loves us.",
       "Pecho matal. That's the roast. That's all of it.",
@@ -223,6 +223,35 @@ window.PEPLA_PROFILES.chullu = {
     { title: "Crochet Club Meets at Midnight", words: "33,000", chapters: "11/12", tags: ["Cozy", "Yarn", "Granny Squares", "Comfort Read"], summary: "Every stitch is a secret. Every scarf is a love letter." },
     { title: "She Said Good Morning 46 Times", words: "4,600", chapters: "1/1", tags: ["Fluff", "Group Chat", "Peplaz", "Based On A True Story"], summary: "And every single time, someone was glad she did." },
   ],
+
+  // ---- Brainrot.app — her deck (she is the legendary one) -------------------
+  cards: [
+    { name: "Sristerina Borahina", art: ["crown", "heart"], rarity: "BELATED LEGENDARY", who: "sri bish (amader bordi)",
+      stats: { Roast: "9999", Prettiness: "∞", Gluten: "0", Dairy: "0" },
+      move: "Good Morning Beautiful Peplaz — wakes the whole group. Nobody replies. She does it anyway." },
+    { name: "Chullulero Yarnissima", art: ["spline", "palette"], rarity: "MYTHIC (crafty)", who: "chullu, with a crochet hook",
+      stats: { Crochet: "MAX", Art: "MAX", Patience: "high", Sleep: "low" },
+      move: "Granny Square Barrage — gifts you a scarf you did not deserve." },
+    { name: "Sristi Sugarina", art: ["mic-vocal", "music-2"], rarity: "EPIC", who: "the resident singer",
+      stats: { Vocals: "9000", Bias: "Suga", "Voice notes": "142", Borahae: "always" },
+      move: "Encore — the peplaz stand up and cry." },
+    { name: "Punnurino Sealini", art: ["seal", "wine"], rarity: "RARE (roastable)", who: "punnu",
+      stats: { Aura: "9000", CGPA: "9.28", Stickers: "930", Rizz: "??" },
+      move: "Pecho Matal — two glasses in, declares love for everyone." },
+    { name: "Peplapig Supremo", art: ["piggy-bank", "crown"], rarity: "MYTHIC (ds³)", who: "peplaz agency, est. 2019",
+      stats: { Founded: "2019", Members: "4", "Brain cell holder": "Sri Bish", Love: "too much" },
+      move: "Group Chat Spam — 20,703 messages, 0 plans." },
+  ],
+
+  // ---- Peplaz Wrapped (real stats from the group chat export, Apr–Jul 2026) ----
+  wrapped: {
+    messages: 5984, rank: 1, groupTotal: 20703, from: "01 Apr", to: "26 Jul 2026", daysActive: 117, totalDays: 117,
+    topPhrases: ["yes", "same", "haa", "ha re", "haaa"],
+    media: { voiceNotes: 142, photos: 120, videos: 72, stickers: 34 },
+    peakHour: 22, busiestDay: "13 May", busiestDayCount: 284, mostMentioned: "Gunnu",
+    lateNight: 540, goodMornings: 46, loveYous: 12, laughs: 38,
+    personality: { title: "The Bordi", text: "Most messages, most good mornings, most voice notes. You hold the group together, one 'ha re' at a time." },
+  },
 
   appsToUnlock: 5,
 };

@@ -45,7 +45,7 @@
   },
   {
     "title": "Corporate Sou",
-    "subtitle": "IIM Mumbai topper arc · CGPA 9.17",
+    "subtitle": "IIM Mumbai topper arc · CGPA 9.28",
     "icon": "graduation-cap",
     "items": [
       {
@@ -312,7 +312,7 @@
       },
       {
         "file": "WhatsApp Image 2026-11-23 at 15.55.37 (16).jpeg",
-        "caption": "The eye of a 9.17 CGPA"
+        "caption": "The eye of a 9.28 CGPA"
       },
       {
         "file": "WhatsApp Image 2026-11-23 at 15.55.37 (36).jpeg",
@@ -348,7 +348,7 @@
     "items": [
       {
         "file": "WhatsApp Image 2026-11-23 at 15.55.37 (4).jpeg",
-        "caption": "Aim: balloons. Accuracy: 9.17/10"
+        "caption": "Aim: balloons. Accuracy: 9.28/10"
       },
       {
         "file": "WhatsApp Image 2026-11-23 at 15.55.37 (6).jpeg",

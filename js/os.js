@@ -128,7 +128,7 @@
     "Crisp, dry, slightly judgemental. Like Sou.",
     "Swirled for 4 minutes before the first sip. Classic.",
     "Vintage 2019, the year the peplaz agency was founded.",
-    "Smells like ambition and a 9.17 CGPA.",
+    "Smells like ambition and a 9.28 CGPA.",
   ];
   OS.wineNote = () => rand(tastingNotes);
   // After a couple of glasses he starts announcing his love for the peplaz.
@@ -475,7 +475,7 @@
       ["Connecting to peplaz agency (est. 2019)", "ok"],
       ["Detecting peplapigs: punnu, gunnu, munnu, chullu", "ok"],
       ["Uncorking /dev/wine ...................", "ok", "VINTAGE"],
-      ["Loading IIM Mumbai topper module ......", "ok", "CGPA 9.17"],
+      ["Loading IIM Mumbai topper module ......", "ok", "CGPA 9.28"],
       ["Loading Succession_rewatch_#14.mkv ....", "bad", "WHY"],
       ["Calibrating aura farming module .......", "ok"],
       ["Installing tralalero_tralala.dll ......", "ok"],
