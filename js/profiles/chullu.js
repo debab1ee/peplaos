@@ -10,6 +10,7 @@ window.PEPLA_PROFILES.chullu = {
   birthdayBoy: "Sri Bish",   // (the field name is historical — it's the birthday person)
   age: 25,
   birthday: "8 Nov",
+  birthdayISO: "2026-11-08",
   belated: true,
 
   card: { name: "Sri Bish", sub: "25 · 8 Nov · belated", photo: "WhatsApp Image 2026-12-01 at 15.58.19 (3).jpeg" },

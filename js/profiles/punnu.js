@@ -8,6 +8,8 @@ window.PEPLA_PROFILES.punnu = {
   id: "punnu",
   birthdayBoy: "Punnu",
   age: 25,
+  birthday: "26 Nov",
+  birthdayISO: "2026-11-26",
   cgpa: "9.28",        // IIM Mumbai, as announced in the group chat
 
   // Login screen card
@@ -38,8 +40,8 @@ window.PEPLA_PROFILES.punnu = {
 
   // Notifications right after logging in
   welcome: [
-    { icon: "cake", title: "Welcome, {name}", text: "Happy 25th birthday! Open apps from the dock. Something on the desktop is locked…", at: 700 },
-    { icon: "message-circle", title: "Sri Bish", text: "Good morning beautiful peplaz. Especially the birthday one.", at: 4000 },
+    { icon: "cake", title: "Welcome, {name}", text: "You turned 25 on 26 Nov and the party is still going. Open apps from the dock. Something on the desktop is locked…", at: 700 },
+    { icon: "message-circle", title: "Sri Bish", text: "Good morning beautiful peplaz. Especially the newly 25 one.", at: 4000 },
     { icon: "message-circle", title: "Messages", text: "You have {friends} unread chats from the peplaz", at: 6500 },
     { icon: "circle-help", title: "Tip", text: "Stuck? Open Help in the menu bar, or type help in Terminal.", at: 9000 },
   ],

@@ -965,7 +965,9 @@
       const inp = $("input", promptLine);
       t.onclick = () => inp.focus();
       setTimeout(() => inp.focus(), 50);
-      print(`Last login: today, ${D.belated ? "slightly after your 25th birthday" : "on your 25th birthday"}\nType <span class="yel">help</span> to see all commands.`);
+      const since = D.birthdayISO ? Math.max(0, Math.floor((Date.now() - new Date(D.birthdayISO + "T00:00:00")) / 86400000)) : 0;
+      const when = since === 0 ? "on your 25th birthday" : `${since} day${since === 1 ? "" : "s"} after your 25th birthday (${D.birthday})${D.belated ? ". sorry it's late" : ""}`;
+      print(`Last login: today, ${when}\nType <span class="yel">help</span> to see all commands.`);
 
       const pad = (s, n) => s + " ".repeat(Math.max(1, n - s.length));
       const helpText = (one) => {
