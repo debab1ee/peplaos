@@ -15,25 +15,45 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sfx = (n) => window.SFX && SFX.play(n);
 
-  const media = (window.PEPLA_IMAGES || []).map((f) => ({
+  const mediaFor = (pid) => (((window.PEPLA_IMAGES || {})[pid]) || []).map((f) => ({
     file: f,
-    src: "images/" + encodeURIComponent(f),
+    src: `images/${pid}/` + encodeURIComponent(f),
     video: /\.(mp4|webm|mov)$/i.test(f),
   }));
 
   const OS = {
     $, el, sleep, rand, esc, sfx,
     apps: {},
-    user: D.birthdayBoy,
-    media,
-    photos: media.filter((m) => !m.video),
-    videos: media.filter((m) => m.video),
+    user: "",
+    profileId: null,
+    media: [], photos: [], videos: [],
+    hooks: [],
     opened: new Set(),
     windows: new Map(),
     z: 100,
     wine: 0,
   };
   window.OS = OS;
+
+  // Switch the whole OS to one person's profile (photos, albums, data).
+  // D is the same object everywhere, so its contents are swapped in place.
+  OS.onProfile = (fn) => OS.hooks.push(fn);
+  OS.useProfile = (pid) => {
+    const P = (window.PEPLA_PROFILES || {})[pid];
+    if (!P) return;
+    for (const k of Object.keys(D)) delete D[k];
+    Object.assign(D, P);
+    OS.profileId = pid;
+    OS.user = D.birthdayBoy;
+    OS.media = mediaFor(pid);
+    OS.photos = OS.media.filter((m) => !m.video);
+    OS.videos = OS.media.filter((m) => m.video);
+    window.PEPLA_ALBUMS = ((window.PEPLA_GALLERY || {})[pid]) || [];
+    document.body.dataset.profile = pid;
+    OS.hooks.forEach((h) => h(pid));
+  };
+  OS.forUser = (a) => !a.users || a.users.includes(OS.profileId);
+  OS.fill = (s) => String(s).replace(/\{name\}/g, OS.user).replace(/\{friends\}/g, (D.friends || []).length);
 
   OS.register = (id, app) => { OS.apps[id] = { id, ...app }; };
   OS.otherName = () => {
@@ -146,7 +166,7 @@
   OS.confetti = (n = 220, extra = false) => {
     sfx("party");
     cv.width = innerWidth; cv.height = innerHeight;
-    const colors = ["#ff5fa2", "#ffd166", "#06d6a0", "#118ab2", "#ef476f", "#ffffff", "#9d6bff"];
+    const colors = D.confetti || ["#ff5fa2", "#ffd166", "#06d6a0", "#118ab2", "#ef476f", "#ffffff", "#9d6bff"];
     for (let i = 0; i < n; i++) {
       parts.push({
         x: innerWidth / 2 + (Math.random() - 0.5) * 200, y: innerHeight * 0.6,
@@ -175,7 +195,7 @@
   let cascade = 0;
   OS.open = (id) => {
     const app = OS.apps[id];
-    if (!app) return;
+    if (!app || !OS.forUser(app)) return;
     if (app.locked && app.locked()) return app.onLocked ? app.onLocked() : OS.busy();
     if (OS.windows.has(id)) {
       const w = OS.windows.get(id);
@@ -270,7 +290,7 @@
   function buildDock() {
     const dock = $("#dock");
     dock.innerHTML = "";
-    Object.values(OS.apps).filter((a) => a.dock).forEach((a) => {
+    Object.values(OS.apps).filter((a) => a.dock && OS.forUser(a)).sort((x, y) => (x.order || 50) - (y.order || 50)).forEach((a) => {
       if (a.sepBefore) dock.appendChild(el("div", "dock-sep"));
       const b = el("button", "dock-item", `<div class="ico" style="background:${a.color || "#fff"}">${ico(a.icon)}</div><div class="tip">${esc(a.name)}</div>`);
       b.dataset.app = a.id;
@@ -294,7 +314,7 @@
   function buildDesktop() {
     const icons = $("#desk-icons");
     icons.innerHTML = "";
-    Object.values(OS.apps).filter((a) => a.desk).forEach((a) => {
+    Object.values(OS.apps).filter((a) => a.desk && OS.forUser(a)).forEach((a) => {
       const b = el("button", "desk-icon", `<div class="ico">${ico(a.deskIcon ? a.deskIcon() : a.icon)}</div><span>${esc(a.deskName || a.name)}</span>`);
       b.dataset.desk = a.id;
       b.ondblclick = () => OS.open(a.id);
@@ -312,6 +332,8 @@
       w.onclick = () => OS.open("photos");
       $("#desktop").appendChild(w);
     }
+    if (OS.profileId === "chullu") return chulluWidgets();
+
     // Stats widget
     const c = el("div", "countdown-w", `
       <div>${ico("cake")} Age</div><b>${D.age}</b>
@@ -335,6 +357,33 @@
     };
   }
 
+  // Her desktop: affirmation of the day + the good-morning streak + a floating heart
+  function chulluWidgets() {
+    const list = D.affirmations || [];
+    const day = Math.floor(Date.now() / 86400000);
+    const a = list.length ? list[day % list.length] : null;
+    if (a) {
+      const w = el("div", "aff-widget", `<small>${ico("flower-2")} Affirmation of the day</small><p>${esc(a.text)}</p>`);
+      w.onclick = () => OS.open("affirm");
+      $("#desktop").appendChild(w);
+    }
+    const days = new Set(D.goodMorningDays || []);
+    if (days.size) {
+      const months = [["Apr", 3, 30], ["May", 4, 31], ["Jun", 5, 30], ["Jul", 6, 31]];
+      const cells = months.map(([nm, mi, len]) => `<div class="gm-m"><span>${nm}</span><div class="gm-g">${
+        Array.from({ length: len }, (_, i) => { const k = `2026-${String(mi + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`; return `<i class="${days.has(k) ? "on" : ""}" title="${k}"></i>`; }).join("")
+      }</div></div>`).join("");
+      const g = el("div", "gm-widget", `<small>${ico("sun")} good morning beautiful peplaz</small><b>${D.goodMorningCount || days.size}<span> times · ${days.size} days</span></b>${cells}`);
+      g.onclick = () => OS.notify("sun", "Good morning beautiful peplaz", rand(["Today we're saying it back to you, bordi.", "You said it 46 times. We replied maybe 4. Sorry.", "Your daily greeting is the group's only routine."]));
+      $("#desktop").appendChild(g);
+    }
+    const heart = el("div", "desk-seal desk-heart", ico("heart"));
+    heart.style.left = "45%";
+    $("#desktop").appendChild(heart);
+    setInterval(() => { heart.style.left = 10 + Math.random() * (innerWidth - 120) + "px"; }, 7000);
+    heart.onclick = () => { sfx("magic"); OS.confetti(80); OS.notify("heart", "borahae", rand(["Pretty, hot, and amader bordi.", "You are allowed to rest today.", "Your roasts are a public service.", "Suga would approve. Probably."])); };
+  }
+
   /* ---------- menubar ---------- */
   function clock() {
     const d = new Date();
@@ -346,7 +395,6 @@
   }
   function menus() {
     $("#mb-logo").innerHTML = ico("seal");
-    $("#mb-cgpa").innerHTML = `${ico("graduation-cap")} CGPA ${D.cgpa}`;
     $("#mb-wifi").innerHTML = `${ico("wifi")} peplaz-wifi`;
     const mute = $("#mb-mute");
     const drawMute = () => (mute.innerHTML = ico(window.SFX && SFX.muted ? "volume-x" : "volume-2"));
@@ -420,7 +468,8 @@
     const log = $("#boot-log");
     const lines = [
       ["PeplaBIOS v25.0  (c) peplaz industries / ds³ labs", ""],
-      ["CPU: 1x Punnu @ 0.5 brain cells", ""],
+      ["Detecting birthday people: Punnu (25), Sri Bish (25, belated)", "ok"],
+      ["CPU: 1x Punnu @ 0.5 brain cells, 1x Sri Bish @ full roast power", ""],
       ["Memory test: 640K of which 600K is Schitt's Creek quotes", "ok"],
       ["Checking friendship levels.............", "ok"],
       ["Connecting to peplaz agency (est. 2019)", "ok"],
@@ -433,6 +482,8 @@
       ["Ghoti bending service ..................", "ok"],
       ["Searching for seals nearby .............", "ok", "FOUND"],
       ["Turning 25 ..............................", "ok", "DONE (no refunds)"],
+      ["Installing birthday for Sri Bish ........", "warn", "DELAYED SINCE 08/11"],
+      ["Resuming belated birthday ...............", "ok", "SORRY BORDI"],
       ["", ""],
       [`Built by ${D.author}. Bugs khoma korben.`, "warn", "NO WARRANTY"],
       ["Booting PeplaOS…", ""],
@@ -448,9 +499,9 @@
   }
   async function splash() {
     const s = $("#splash");
-    $(".splash-logo", s).innerHTML = ico("seal");
+    $(".splash-logo", s).innerHTML = ico("heart");
     s.classList.remove("hidden");
-    const msgs = ["Loading 25 years of chaos…", "Defragmenting memories…", "Removing embarrassing photos… failed", "Almost there (like his career)…", "Done!"];
+    const msgs = ["Loading 25 years of chaos…", "Defragmenting memories…", "Removing embarrassing photos… failed", "Wrapping one very late gift…", "Done!"];
     for (let i = 0; i <= 4; i++) {
       $("#splash-fill").style.width = (i + 1) * 20 + "%";
       $("#splash-text").textContent = msgs[i];
@@ -464,13 +515,42 @@
     L.classList.add("wallpaper");
     L.classList.remove("hidden");
     $("#login-hint").innerHTML = `${ico("volume-2")} sound on. trust us.`;
-    const box = $("#login-users");
+    showProfiles();
+  }
+
+  // Step 1: one big card per person
+  function showProfiles() {
+    const L = $("#login"), box = $("#login-users");
+    $(".login-title", L).textContent = "Who's logging in, birthday people?";
+    box.className = "login-users login-profiles";
+    box.innerHTML = "";
+    (window.PEPLA_ORDER || Object.keys(window.PEPLA_PROFILES)).forEach((pid) => {
+      const P = window.PEPLA_PROFILES[pid];
+      if (!P) return;
+      const photo = (mediaFor(pid).find((m) => m.file === P.card.photo) || {}).src;
+      const b = el("button", "login-profile", `
+        <div class="lp-photo">${photo ? `<img src="${photo}" alt="" />` : ico(P.logo)}</div>
+        <b>${esc(P.card.name)}</b><small>${esc(P.card.sub)}</small>`);
+      b.dataset.profile = pid;
+      b.onclick = () => { sfx("click"); OS.useProfile(pid); showNicknames(); };
+      box.appendChild(b);
+    });
+  }
+
+  // Step 2: that person's nicknames (accounts)
+  function showNicknames() {
+    const L = $("#login"), box = $("#login-users");
+    $(".login-title", L).textContent = `Which ${D.card.name} is logging in?`;
+    box.className = "login-users";
     box.innerHTML = "";
     D.nicknames.forEach((n) => {
       const b = el("button", "login-user", `<div class="avatar">${ico(n.icon)}</div><span>${esc(n.name)}</span>`);
       b.onclick = () => askPassword(n);
       box.appendChild(b);
     });
+    const back = el("button", "pw-back login-back", `${ico("chevron-left")} back`);
+    back.onclick = () => { sfx("click"); showProfiles(); };
+    box.appendChild(back);
   }
 
   // Password screen. The first hint is always visible; a wrong attempt reveals the password.
@@ -510,9 +590,9 @@
       row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake");
       inp.value = "";
       reveal.classList.remove("hidden");
-      reveal.innerHTML = wrong === 1
-        ? `${ico("key-round")} Wrong. Fine, here it is: <b>${esc(P.value)}</b>`
-        : `${ico("key-round")} It's literally <b>${esc(P.value)}</b>. ${esc(P.roast || "")}`;
+      const msgs = P.wrong || ["Wrong. It's {pw}"];
+      const msg = msgs[Math.min(wrong, msgs.length) - 1];
+      reveal.innerHTML = `${ico("key-round")} ${esc(msg).replace("{pw}", `<b>${esc(P.value)}</b>`)}`;
     };
     $(".pw-back", pw).onclick = () => {
       sfx("click");
@@ -528,17 +608,18 @@
     desk.classList.add("wallpaper");
     desk.classList.remove("hidden");
     $("#mb-user").innerHTML = `${ico("user")} ${esc(name)}`;
+    $("#mb-logo").innerHTML = ico(D.logo || "seal");
+    $("#mb-cgpa").innerHTML = D.badge ? `${ico(D.badge.icon)} ${esc(D.badge.text)}` : "";
     $("#dd-user").textContent = name;
     buildDock();
     buildDesktop();
     OS.confetti(160, true);
-    setTimeout(() => OS.notify("cake", `Welcome, ${name}`, `Happy ${D.age}th birthday! Open apps from the dock. Something on the desktop is locked…`, 7000), 700);
-    setTimeout(() => OS.notify("message-circle", "Sri Bish", "Good morning beautiful peplaz. Especially the birthday one.", 6000), 4000);
-    setTimeout(() => OS.notify("message-circle", "Messages", `You have ${D.friends.length} unread chats from the peplaz`, 6000), 6500);
-    setTimeout(() => OS.notify("circle-help", "Tip", "Stuck? Open Help in the menu bar, or type help in Terminal.", 6000), 9000);
+    (D.welcome || []).forEach((w) => setTimeout(() => OS.notify(w.icon, OS.fill(w.title), OS.fill(w.text), 6500), w.at || 1000));
     ["pointerdown", "keydown", "pointermove"].forEach((ev) => document.addEventListener(ev, resetIdle, { passive: true }));
     resetIdle();
   }
+
+  OS.useProfile((window.PEPLA_ORDER || ["punnu"])[0]);
 
   window.addEventListener("load", () => {
     clock();

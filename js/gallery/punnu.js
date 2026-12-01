@@ -1,9 +1,9 @@
 /* =========================================================
-   Photos.app albums. Edit titles/captions freely.
+   Punnu's Photos.app albums. Files live in images/punnu/. Edit titles/captions freely.
    Any file in /images not listed here shows up in "More memories".
    An album with "trash": true is hidden from Photos and shown in the Trash instead.
    ========================================================= */
-window.PEPLA_ALBUMS = [
+(window.PEPLA_GALLERY = window.PEPLA_GALLERY || {}).punnu = [
   {
     "title": "Wine & Dine",
     "subtitle": "certified sommelier (self-certified)",

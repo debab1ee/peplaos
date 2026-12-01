@@ -12,7 +12,9 @@
   ];
 
   /* ================= PHOTOS ================= */
-  const albums = (() => {
+  const gentleCaptions = ["pretty, as always", "amader bordi", "main character", "we adore this one", "certified cute", "the group's favourite"];
+  let albums = [], allItems = [];
+  function buildAlbums() {
     const src = window.PEPLA_ALBUMS || [];
     const byFile = new Map(OS.media.map((m) => [m.file, m]));
     const seen = new Set();
@@ -20,17 +22,20 @@
       ...a,
       items: a.items.filter((it) => byFile.has(it.file)).map((it) => { seen.add(it.file); return { ...byFile.get(it.file), caption: it.caption, album: a.title }; }),
     })).filter((a) => a.items.length);
-    const rest = OS.media.filter((m) => !seen.has(m.file)).map((m) => ({ ...m, caption: rand(roastCaptions), album: "More memories" }));
+    const caps = OS.profileId === "chullu" ? gentleCaptions : roastCaptions;
+    const rest = OS.media.filter((m) => !seen.has(m.file)).map((m) => ({ ...m, caption: rand(caps), album: "More memories" }));
     if (rest.length) out.push({ title: "More memories", subtitle: "fresh evidence", icon: "sparkles", items: rest });
-    return out;
-  })();
-  // Albums flagged "trash" live only in the Trash, never in Photos / widgets / the letter.
-  const trashItems = albums.filter((a) => a.trash).flatMap((a) => a.items);
-  const trashFiles = new Set(trashItems.map((m) => m.file));
-  OS.trashItems = trashItems;
-  OS.photos = OS.photos.filter((m) => !trashFiles.has(m.file));
-  albums.splice(0, albums.length, ...albums.filter((a) => !a.trash));
-  const allItems = albums.flatMap((a) => a.items);
+    // Albums flagged "trash" live only in the Trash, never in Photos / widgets / the letter.
+    const trashItems = out.filter((a) => a.trash).flatMap((a) => a.items);
+    const trashFiles = new Set(trashItems.map((m) => m.file));
+    OS.trashItems = trashItems;
+    OS.photos = OS.photos.filter((m) => !trashFiles.has(m.file));
+    albums = out.filter((a) => !a.trash);
+    allItems = albums.flatMap((a) => a.items);
+  }
+  OS.onProfile(buildAlbums);
+  buildAlbums();
+  OS.albums = () => albums;
   OS.captionFor = (file) => (allItems.find((m) => m.file === file) || {}).caption || "";
 
   const thumb = (m, cls = "") => m.video
@@ -123,6 +128,7 @@
     return hair.find((m) => (m.caption || "").toLowerCase().includes(needle)) || hair.find((m) => !m.video) || allItems[0];
   };
   OS.register("chul", {
+    users: ["punnu"],
     name: "Chuler Jotno 101", title: "Chuler Jotno 101 — a masterclass", icon: "scissors", color: "linear-gradient(135deg,#c471f5,#fa71cd)", dock: true, w: 820, h: 600,
     render(body) {
       const lessons = [
@@ -334,6 +340,7 @@
 
   /* ================= PEPLATUNES (his song) ================= */
   OS.register("music", {
+    users: ["punnu"],
     name: "PeplaTunes", title: "PeplaTunes", icon: "music", color: "linear-gradient(#ff5f7e,#c2185b)", dock: true, w: 760, h: 540,
     render(body, win) {
       const S = D.song;
@@ -414,6 +421,7 @@
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
   OS.register("mishti", {
+    users: ["punnu"],
     name: "Mishti Bhandar", title: "Mishti Bhandar — catch the mishti", icon: "candy", color: "linear-gradient(#ffe29a,#ff9a62)", dock: true, w: 560, h: 640,
     render(body, win) {
       const GOAL = 25, TIME = 75;
@@ -616,12 +624,13 @@
             <button class="btn" data-relight>${ico("flame")} Relight</button>
           </div>
           <div class="blow-meter"><i></i></div>
-          <div class="hint">or tap the candles. (blowing works best, like everything else you do)</div>
-          <div class="seal-reveal">
-            <img alt="A seal wishing you happy birthday" />
-            <div class="sr-cap">A wild seal has surfaced to wish you a happy birthday.</div>
-            <small class="sr-credit">Photo: Giles Laurent, <a href="https://commons.wikimedia.org/wiki/File:021_Wild_smiling_harbor_seal_at_J%C3%B6kuls%C3%A1rl%C3%B3n_(Iceland)_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>
-            <button class="btn primary" data-close-seal>${ico("heart")} ork ork, thank you</button>
+          <div class="hint">${D.cakeLabel ? "or tap the candles. (100% safe for bordi)" : "or tap the candles. (blowing works best, like everything else you do)"}</div>
+          ${D.cakeLabel ? `<div class="cake-label"><b>Certified Safe Cake</b><span>Gluten 0g</span><span>Dairy 0g</span><span>Bordi energy 100%</span><span>Love: way over the daily limit</span></div>` : ""}
+          <div class="seal-reveal ${D.cakeLabel ? "purple" : ""}">
+            <img alt="" />
+            <div class="sr-cap">${esc((D.cakeReveal || {}).caption || "")}</div>
+            ${(D.cakeReveal || {}).credit ? `<small class="sr-credit">${D.cakeReveal.credit}</small>` : ""}
+            <button class="btn primary" data-close-seal>${ico("heart")} ${esc((D.cakeReveal || {}).button || "thank you")}</button>
           </div>
         </div>`;
       const candles = [...body.querySelectorAll(".candle")];
@@ -635,9 +644,9 @@
           setTimeout(() => OS.notify("sparkles", "Wish received", "Processing… estimated delivery: when Kendall wins.", 6000), 800);
           setTimeout(() => {                                 // the birthday seal
             const sr = $(".seal-reveal", body);
-            $("img", sr).src = D.cakeSeal || "assets/seal.jpg";
+            $("img", sr).src = (D.cakeReveal || {}).img || "assets/seal.jpg";
             sr.classList.add("show");
-            sfx("seal");
+            sfx(D.cakeLabel ? "magic" : "seal");
           }, 1400);
         }
       };
@@ -725,6 +734,7 @@
 
   /* ================= FUTURE ================= */
   OS.register("future", {
+    users: ["punnu"],
     name: "Bhoboshyot.exe", title: "Bhoboshyot.exe — AI Fortune Teller", icon: "eye", color: "linear-gradient(#b48cff,#4b148f)", dock: true, w: 500, h: 520,
     render(body) {
       body.innerHTML = `
@@ -765,6 +775,7 @@
 
   /* ================= SEALTUBE ================= */
   OS.register("sealtube", {
+    users: ["punnu"],
     name: "SealTube", title: "SealTube", icon: "seal", color: "linear-gradient(#bfe9ff,#3a8dde)", dock: true, w: 760, h: 600,
     render(body) {
       body.innerHTML = `
@@ -790,6 +801,7 @@
 
   /* ================= PEPLAFLIX ================= */
   OS.register("flix", {
+    users: ["punnu"],
     name: "PeplaFlix", title: "PeplaFlix", icon: "clapperboard", color: "linear-gradient(#333,#000)", dock: true, w: 760, h: 520,
     render(body) {
       const card = (title, bg, meta, prog, act) => `<button class="flix-card" data-act="${act}"><div class="poster" style="background:${bg}">${title}</div><div class="prog"><i style="width:${prog}%"></i></div><div class="meta">${meta}</div></button>`;
@@ -824,6 +836,7 @@
 
   /* ================= ACTIVITY MONITOR ================= */
   OS.register("activity", {
+    users: ["punnu"],
     name: "Activity Monitor", title: "Activity Monitor — Punnu.local", icon: "activity", color: "linear-gradient(#5a5a66,#1c1c22)", dock: true, w: 620, h: 440,
     render(body, win) {
       const procs = [
@@ -877,6 +890,7 @@
 
   /* ================= BRAINROT CARDS ================= */
   OS.register("brainrot", {
+    users: ["punnu"],
     name: "Brainrot.app", title: "Brainrot Trading Cards — Peplaz Edition", icon: "brain", color: "linear-gradient(#ffe259,#ffa751)", dock: true, w: 760, h: 560,
     render(body) {
       body.innerHTML = `<div class="cards"></div>`;
@@ -897,34 +911,51 @@
 
   /* ================= TERMINAL ================= */
   // Every command, with its description — used by `help` and the Help app.
-  const TERM_HELP = [
+  const TERM_BASE = [
     ["help", "show this list (help <command> for one command)"],
     ["whoami", "who you are (all of your names)"],
     ["ls", "list files in your home folder"],
-    ["cat <file>", "read a file, e.g. cat secrets.txt"],
+    ["cat <file>", "read a file from ls"],
     ["neofetch", "system info about you"],
     ["age", "your age (real and mental)"],
-    ["cgpa", "your IIM Mumbai CGPA (you'll love this)"],
-    ["wine", "pour a glass, get tasting notes"],
     ["peplaz", "info about the group"],
     ["sudo make-a-wish", "make a birthday wish (needs sudo)"],
-    ["ghoti-bekai", "bend the ghoti (the window will feel it)"],
-    ["succession", "try it. we dare you"],
-    ["seal", "open SealTube"],
-    ["nonta / meetha", "the eternal question"],
-    ["rm -rf succession", "try to delete Succession (good luck)"],
+  ];
+  const TERM_BY = {
+    punnu: [
+      ["cgpa", "your IIM Mumbai CGPA (you'll love this)"],
+      ["wine", "pour a glass, get tasting notes"],
+      ["ghoti-bekai", "bend the ghoti (the window will feel it)"],
+      ["succession", "try it. we dare you"],
+      ["seal", "open SealTube"],
+      ["nonta / meetha", "the eternal question"],
+      ["rm -rf succession", "try to delete Succession (good luck)"],
+      ["sing", "play his Doraemon cover"],
+    ],
+    chullu: [
+      ["affirm", "an affirmation, just for you"],
+      ["borahae", "turn everything purple"],
+      ["suga", "bias check"],
+      ["goodmorning", "say it to the peplaz (they won't reply)"],
+      ["roast <name>", "roast punnu, gunnu, debabiee or peplaz"],
+      ["scan <food>", "is it safe for bordi? e.g. scan luchi"],
+      ["kdrama", "one more episode?"],
+      ["sleep", "what you should be doing"],
+      ["mishti", "visit the mishti shop"],
+    ],
+  };
+  const TERM_END = [
     ["open <app>", "open an app, e.g. open cake"],
     ["apps", "list app names you can open"],
-    ["sing", "play his Doraemon cover"],
     ["mute / unmute", "turn sound effects off / on"],
     ["credits", "who built this (and who to blame)"],
     ["clear", "clear the screen"],
     ["exit", "close Terminal"],
   ];
-  OS.TERM_HELP = TERM_HELP;
+  OS.termHelp = () => [...TERM_BASE, ...(TERM_BY[OS.profileId] || []), ...TERM_END];
 
   OS.register("terminal", {
-    name: "Terminal", title: () => `${OS.user.replace(/\s/g, "").toLowerCase()}@PeplaOS — zsh`, icon: "square-terminal", color: "linear-gradient(#444,#111)", dock: true, sepBefore: true, w: 640, h: 420,
+    name: "Terminal", title: () => `${OS.user.replace(/\s/g, "").toLowerCase()}@PeplaOS — zsh`, icon: "square-terminal", color: "linear-gradient(#444,#111)", dock: true, sepBefore: true, order: 99, w: 640, h: 420,
     render(body) {
       const u = OS.user.replace(/\s/g, "").toLowerCase();
       body.innerHTML = `<div class="term"></div>`;
@@ -935,29 +966,24 @@
       const inp = $("input", promptLine);
       t.onclick = () => inp.focus();
       setTimeout(() => inp.focus(), 50);
-      print(`Last login: today, on your 25th birthday\nType <span class="yel">help</span> to see all commands.`);
+      print(`Last login: today, ${D.belated ? "slightly after your 25th birthday" : "on your 25th birthday"}\nType <span class="yel">help</span> to see all commands.`);
 
       const pad = (s, n) => s + " ".repeat(Math.max(1, n - s.length));
       const helpText = (one) => {
         if (one) {
-          const h = TERM_HELP.find(([c]) => c.split(/[ /<]/)[0] === one || c === one);
+          const h = OS.termHelp().find(([c]) => c.split(/[ /<]/)[0] === one || c === one);
           return h ? `<span class="cyn">${esc(h[0])}</span>  ${esc(h[1])}` : `<span class="err">no help for "${esc(one)}"</span>`;
         }
         return `<span class="yel">PeplaOS Terminal — commands</span>\n` +
-          TERM_HELP.map(([c, d]) => `  <span class="cyn">${esc(pad(c, 18))}</span>${esc(d)}`).join("\n") +
+          OS.termHelp().map(([c, d]) => `  <span class="cyn">${esc(pad(c, 18))}</span>${esc(d)}`).join("\n") +
           `\n\n<span class="muted">tip: there are hidden commands too. try being polite.</span>`;
       };
 
-      const cmds = {
-        whoami: () => `${esc(OS.user)} (also known as: ${D.nicknames.map((n) => esc(n.name)).join(", ")})`,
-        ls: () => `secrets.txt   wine_list.txt   succession_s1-s4/   seal_pics/   peplaz_lore.md   wish.txt`,
+      const byProfile = {
+        punnu: {
         neofetch: () => `<span class="cyn">  PeplaOS 25  </span>   ${esc(u)}@PeplaOS\n                 OS: PeplaOS 25 "Sealoma"\n                 Uptime: 25 years\n                 Shell: peplaz-sh (ds³ edition)\n                 CPU: 0.5 brain cells\n                 Memory: Succession quotes (100%)\n                 Education: IIM Mumbai, CGPA ${D.cgpa}\n                 Palate: Sommelier (self-certified)`,
-        age: () => `${D.age}. ${D.age} years. Physically. Mentally: 12.`,
         cgpa: () => { sfx("magic"); return `<span class="yel">${D.cgpa}</span> (IIM Mumbai). Yes, we know. You told us. Sob milie ${D.cgpa}.`; },
         wine: () => { OS.pourWine(); return `uncorking... glass #${OS.wine}\n<span class="cyn">${esc(OS.wineNote())}</span>`; },
-        peplaz: () => `peplaz agency / ds³ / peplapigs\nfounded: ${D.foundedYear} (${new Date().getFullYear() - D.foundedYear} years of chaos)\nmembers: ${D.members.join(", ")}\nshared brain cells: 1\nstatus: love you, idiot`,
-        "sudo make-a-wish": () => { OS.confetti(200, true); return `<span class="yel">[sudo] password for ${esc(u)}:</span> ********\nWish granted (terms and conditions apply, peplaz may bully you anyway)`; },
-        "make-a-wish": () => `<span class="err">permission denied. try sudo, coward.</span>`,
         "ghoti-bekai": () => {
           const w = OS.windows.get("terminal");
           if (w) { w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake"); }
@@ -970,23 +996,41 @@
         meetha: () => `ei nonta meetha khabi?`,
         "nonta / meetha": () => `pick one. (you can't)`,
         "rm -rf succession": () => { sfx("error"); return `<span class="err">rm: succession: Permission denied. The user has protected this file with his life.</span>`; },
-        apps: () => Object.values(OS.apps).filter((a) => a.dock || a.desk).map((a) => `  <span class="cyn">${esc(a.id)}</span>  ${esc(a.name)}`).join("\n"),
         sing: () => { setTimeout(() => OS.open("music"), 300); return "opening PeplaTunes… now playing: Doraemon Theme (Sou's Version)"; },
-        mute: () => { if (!SFX.muted) SFX.toggle(); return "sound effects off"; },
-        unmute: () => { if (SFX.muted) SFX.toggle(); sfx("pop"); return "sound effects on"; },
-        credits: () => `PeplaOS 25, built with love by <span class="yel">${esc(D.author)}</span>\nfor the peplaz agency (est. ${D.foundedYear})\n<span class="cyn">bugs khoma korben.</span>`,
         please: () => `<span class="yel">aww. hidden commands: </span>love, gunnu, pecho`,
         love: () => `peplaz love you. (this message will self-destruct)`,
         gunnu: () => `Drinking is injurious to health. — Srihorir Thakuma Ganjeri Gunnu`,
         pecho: () => `Tumi aro matlami koro pecho.`,
+        },
+        chullu: {
+        neofetch: () => `<span class="cyn">  PeplaOS 25  </span>   ${esc(u)}@PeplaOS\n                 OS: PeplaOS 25 "Borahae" (belated)\n                 Uptime: 25 years (since 8 Nov)\n                 Shell: peplaz-sh (bordi edition)\n                 CPU: Roast Engine M2 Pro Max\n                 Audio: resident singer\n                 Diet: gluten-free, dairy-free\n                 Bias: Suga`,
+        affirm: () => { sfx("magic"); return `<span class="cyn">${esc(rand(D.affirmations).text)}</span>`; },
+        borahae: () => { OS.borahae && OS.borahae(); return `<span class="cyn">borahae. I purple you.</span>`; },
+        suga: () => `bias: <span class="yel">Min Yoongi</span> (SUGA / Agust D)\nbias-wrecker: none detected. loyal.`,
+        goodmorning: () => { sfx("notify"); return `good morning beautiful peplaz\n<span class="muted">(sent. 0 replies. as usual. we love you.)</span>`; },
+        kdrama: () => { setTimeout(() => OS.open("splus"), 300); return "one more episode? opening Sristi+… (you have office tomorrow)"; },
+        sleep: () => `<span class="yel">go to sleep, Sristi.</span> the fic will still be there. we checked.`,
+        mishti: () => { sfx("error"); return `<span class="err">Mishti Bhandar is closed for bordi: every single mishti contains chhana.\nWe checked. Sorry.</span>`; },
+        please: () => `<span class="yel">aww. hidden commands: </span>love, pecho`,
+        love: () => `the peplaz adore you. (this message will not self-destruct)`,
+        pecho: () => `Punnu's name is pecho matal. You knew that. That was your password.`,
+        },
+      };
+      const cmds = {
+        ...(byProfile[OS.profileId] || {}),
+        whoami: () => `${esc(OS.user)} (also known as: ${D.nicknames.map((n) => esc(n.name)).join(", ")})`,
+        ls: () => Object.keys(files).join("   "),
+        age: () => `${D.age}. ${D.age} years. Physically. Mentally: 12.`,
+        peplaz: () => `peplaz agency / ds³ / peplapigs\nfounded: ${D.foundedYear} (${new Date().getFullYear() - D.foundedYear} years of chaos)\nmembers: ${D.members.join(", ")}\nshared brain cells: 1\nstatus: love you, idiot`,
+        "sudo make-a-wish": () => { OS.confetti(200, true); return `<span class="yel">[sudo] password for ${esc(u)}:</span> ********\nWish granted (terms and conditions apply, peplaz may bully you anyway)`; },
+        "make-a-wish": () => `<span class="err">permission denied. try sudo, coward.</span>`,
+        apps: () => Object.values(OS.apps).filter((a) => (a.dock || a.desk) && OS.forUser(a)).map((a) => `  <span class="cyn">${esc(a.id)}</span>  ${esc(a.name)}`).join("\n"),
+        mute: () => { if (!SFX.muted) SFX.toggle(); return "sound effects off"; },
+        unmute: () => { if (SFX.muted) SFX.toggle(); sfx("pop"); return "sound effects on"; },
+        credits: () => `PeplaOS 25, built with love by <span class="yel">${esc(D.author)}</span>\nfor the peplaz agency (est. ${D.foundedYear})\n<span class="cyn">bugs khoma korben.</span>`,
         exit: () => { setTimeout(() => OS.close("terminal"), 300); return "bye (you can't escape the peplaz)"; },
       };
-      const files = {
-        "secrets.txt": "1. He cried during the Schitt's Creek finale.\n2. He has a seal plushie (probably).\n3. The peplaz love him. Don't tell him.",
-        "wish.txt": "Happy 25th from the peplaz — now go open the Top Secret folder.",
-        "peplaz_lore.md": "# peplaz lore\n- a professional agency. est. 2019\n- 4 pigs\n- 1 brain cell\n- infinite group chat messages\n- 0 completed plans",
-        "wine_list.txt": "1. Red, bold, expensive\n2. Red, bold, slightly less expensive\n3. Whatever the peplaz bring (he'll judge it)",
-      };
+      const files = D.files || {};
       const history = []; let hi = 0;
       inp.addEventListener("keydown", (e) => {
         if (e.key === "ArrowUp") { if (history.length) { hi = Math.max(0, hi - 1); inp.value = history[hi]; } e.preventDefault(); return; }
@@ -1002,7 +1046,9 @@
         if (low === "clear") { [...t.querySelectorAll(".line")].forEach((l) => l !== promptLine && l.remove()); return; }
         if (low === "help" || low.startsWith("help ")) return print(helpText(low.slice(5).trim()));
         if (low.startsWith("cat ")) { const f = raw.slice(4).trim(); return print(files[f] ? (files[f].includes("<span") ? files[f] : esc(files[f])) : `<span class="err">cat: ${esc(f)}: No such file. Like your plans.</span>`); }
-        if (low.startsWith("open ")) { const a = low.slice(5).trim(); const id = Object.keys(OS.apps).find((k) => k === a || OS.apps[k].name.toLowerCase().startsWith(a)); if (id) { OS.open(id); return print(`opening ${esc(OS.apps[id].name)}…`); } return print(`<span class="err">no app called ${esc(a)}. type apps to see them.</span>`); }
+        if (low.startsWith("roast ") && OS.profileId === "chullu") { const who = Object.keys(D.roasts).find((k) => k.toLowerCase().replace("the ", "").startsWith(low.slice(6).trim())); sfx(who ? "magic" : "error"); return print(who ? `<span class="yel">${esc(rand(D.roasts[who]))}</span>\n<span class="muted">— ${esc(rand(D.roastStamps))}</span>` : `<span class="err">roast who? try punnu, gunnu, debabiee or peplaz</span>`); }
+        if (low.startsWith("scan ") && OS.profileId === "chullu") { const f = D.foods.find((x) => x.name.toLowerCase().startsWith(low.slice(5).trim())); return print(f ? OS.foodVerdictText(f) : `<span class="err">never heard of it. open Khabar Scanner.</span>`); }
+        if (low.startsWith("open ")) { const a = low.slice(5).trim(); const id = Object.keys(OS.apps).filter((k) => OS.forUser(OS.apps[k])).find((k) => k === a || OS.apps[k].name.toLowerCase().startsWith(a)); if (id) { OS.open(id); return print(`opening ${esc(OS.apps[id].name)}…`); } return print(`<span class="err">no app called ${esc(a)}. type apps to see them.</span>`); }
         const fn = cmds[low];
         if (!fn) sfx("error");
         print(fn ? fn() : `<span class="err">zsh: command not found: ${esc(raw)}</span>\n<span class="muted">(-50 aura. type help)</span>`);
@@ -1023,11 +1069,11 @@
             <li>Open apps from the <b>dock</b> at the bottom. Double-click (or tap) icons on the desktop.</li>
             <li>Drag windows by their title bar. Red = close, yellow = minimise, green = full screen.</li>
             <li>The <b>TOP SECRET</b> folder unlocks after you open ${D.appsToUnlock} different apps.</li>
-            <li>Click the seal. Always click the seal.</li>
+            <li>${OS.profileId === "chullu" ? "Click the floating heart. And read your affirmation of the day." : "Click the seal. Always click the seal."}</li>
             <li>The speaker icon in the menu bar turns sound effects on and off.</li>
           </ul>
           <h3>Terminal commands</h3>
-          <table class="help-table">${OS.TERM_HELP.map(([c, d]) => `<tr><td><code>${esc(c)}</code></td><td>${esc(d)}</td></tr>`).join("")}</table>
+          <table class="help-table">${OS.termHelp().map(([c, d]) => `<tr><td><code>${esc(c)}</code></td><td>${esc(d)}</td></tr>`).join("")}</table>
           <p style="margin-top:14px"><button class="btn primary" data-term>${ico("square-terminal")} Open Terminal</button></p>
           <p class="credit">${ico("bug")} Found a bug? PeplaOS was built by ${esc(D.author)}. Bugs khoma korben.</p>
         </div>`;
@@ -1037,24 +1083,15 @@
 
   /* ================= ABOUT ================= */
   OS.register("about", {
-    name: "About This Punnu", title: "About This Punnu", icon: "seal", noCount: true, w: 420, h: 460,
+    name: "About This Mac", title: () => (D.about || {}).title || "About", icon: "info", noCount: true, w: 420, h: 460,
     render(body) {
+      const A = D.about || { rows: [] };
       body.innerHTML = `
         <div class="about">
-          <div class="big">${ico("seal")}</div>
+          <div class="big">${ico(A.icon || "seal")}</div>
           <h2>PeplaOS 25</h2>
-          <div class="muted">"Sealoma" · Version 25.0</div>
-          <table>
-            <tr><td>Model</td><td>${esc(D.birthdayBoy)} (${new Date().getFullYear() - D.age} edition)</td></tr>
-            <tr><td>Chip</td><td>Peplapig M1 (0.5 brain cells)</td></tr>
-            <tr><td>Memory</td><td>100% Succession quotes</td></tr>
-            <tr><td>Graphics</td><td>Beer Goggles Pro</td></tr>
-            <tr><td>Education</td><td>IIM Mumbai, CGPA ${D.cgpa} (topper)</td></tr>
-            <tr><td>Palate</td><td>Wine connoisseur (self-certified)</td></tr>
-            <tr><td>Support</td><td>peplaz agency, since ${D.foundedYear}</td></tr>
-            <tr><td>Serial</td><td>PEPLA-PIG-DS3-0025</td></tr>
-            <tr><td>Warranty</td><td>Expired. Peplaz offer lifetime support anyway.</td></tr>
-          </table>
+          <div class="muted">${esc(A.os || "")}</div>
+          <table>${A.rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>
           <p class="credit">${ico("bug")} Built by ${esc(D.author)}. Bugs khoma korben.</p>
         </div>`;
     },
@@ -1062,6 +1099,7 @@
 
   /* ================= TRASH ================= */
   OS.register("trash", {
+    users: ["punnu"],
     name: "Trash", title: "Trash — deleted_embarrassing/", icon: "trash-2", desk: true, deskName: "Trash", w: 640, h: 460,
     render(body) {
       const pics = OS.trashItems.slice();
@@ -1079,6 +1117,7 @@
 
   /* ================= DO NOT OPEN ================= */
   OS.register("donotopen", {
+    users: ["punnu"],
     name: "TextEdit", title: "DO_NOT_OPEN.txt", icon: "file-warning", desk: true, deskName: "DO_NOT_OPEN.txt", w: 440, h: 300,
     locked() { return !this._ok; },
     onLocked() {
@@ -1095,7 +1134,7 @@
 
   /* ================= TOP SECRET ================= */
   OS.register("secret", {
-    name: "Top Secret", title: "Top Secret — For Punnu's Eyes Only", icon: "lock", desk: true, deskName: "TOP SECRET", noCount: true, w: 640, h: 620,
+    name: "Top Secret", title: () => D.secretTitle || "Top Secret", icon: "lock", desk: true, deskName: "TOP SECRET", noCount: true, w: 640, h: 620,
     deskIcon: () => (OS.unlocked() ? "folder-open" : "lock"),
     locked: () => !OS.unlocked(),
     onLocked() {
