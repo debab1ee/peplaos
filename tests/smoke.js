@@ -34,7 +34,7 @@
   check("badges: Messages shows unread chats, Wrapped says NEW", badge("messages") === String(P.friends.length) && badge("wrapped") === "NEW");
   if (who === "chullu") check("badges: Belated.app waits for delivery", badge("belated") === "1");
   check("every dock icon is illustrated", [...document.querySelectorAll(".dock-item .ico")].every((i) => i.classList.contains("art")));
-  check("photo icons load", [...document.querySelectorAll(".dock-item .pi img")].every((im) => im.complete && im.naturalWidth > 0));
+  check("photo icons load", await until(() => [...document.querySelectorAll(".dock-item .pi img")].every((im) => im.complete && im.naturalWidth > 0), 8000));
 
   // ---- every app for this person ----
   const mine = Object.keys(OS.apps).filter((id) => OS.forUser(OS.apps[id]));
