@@ -28,8 +28,8 @@ window.PEPLA_PROFILES.chullu = {
     value: "pechomatal",
     hint: "punnur name ki?",
     wrong: [
-      "matal re {pw}",
-      "dont be so nice to him. {pw}",
+      "matal re",
+      "dont be so nice to him.",
     ],
   },
 

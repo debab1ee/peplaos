@@ -72,7 +72,8 @@ test("punnu: password srihori / hint tomar firstborn", () => assert(PROFILES.pun
 test("chullu: password pechomatal / hint punnur name ki?", () => {
   const p = PROFILES.chullu.password;
   assert(p.value === "pechomatal" && p.hint === "punnur name ki?", "changed");
-  assert(p.wrong[0] === "matal re {pw}" && p.wrong[1] === "dont be so nice to him. {pw}", "wrong-try messages changed");
+  assert(p.wrong[0] === "matal re" && p.wrong[1] === "dont be so nice to him.", "wrong-try messages changed");
+  assert(p.wrong.every((m) => !m.includes("{pw}") && !m.toLowerCase().includes(p.value)), "her hints must not reveal the password");
 });
 test("chullu: affirmations, foods, fics, shows, roasts and BTS videos are filled in", () => {
   const C = PROFILES.chullu;

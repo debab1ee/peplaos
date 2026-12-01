@@ -1013,7 +1013,7 @@
         mishti: () => { sfx("error"); return `<span class="err">Mishti Bhandar is closed for bordi: every single mishti contains chhana.\nWe checked. Sorry.</span>`; },
         please: () => `<span class="yel">aww. hidden commands: </span>love, pecho`,
         love: () => `the peplaz adore you. (this message will not self-destruct)`,
-        pecho: () => `Punnu's name is pecho matal. You knew that. That was your password.`,
+        pecho: () => `pecho matal. you know who.`,
         },
       };
       const cmds = {
