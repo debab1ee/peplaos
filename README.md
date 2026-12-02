@@ -4,7 +4,7 @@ A fake Mac-style operating system for Punnu's 25th birthday, made by the peplaz.
 
 ## Two users
 PeplaOS has a shared login screen with a card per person:
-- **Punnu** (25, 26 Nov)
+- **Punnu** (25, 27 Nov)
 - **Sri Bish / Sristi / Chullu** (25, 8 Nov, the belated edition)
 
 Passwords and hints are set in each profile file (`js/profiles/<id>.js`).

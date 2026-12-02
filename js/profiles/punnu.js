@@ -8,12 +8,12 @@ window.PEPLA_PROFILES.punnu = {
   id: "punnu",
   birthdayBoy: "Punnu",
   age: 25,
-  birthday: "26 Nov",
+  birthday: "27 Nov",
   birthdayISO: "2026-11-26",
   cgpa: "9.28",        // IIM Mumbai, as announced in the group chat
 
   // Login screen card
-  card: { name: "Punnu", sub: "25 · 26 Nov", photo: "WhatsApp Image 2026-11-23 at 15.55.37 (14).jpeg" },
+  card: { name: "Punnu", sub: "25 · 27 Nov", photo: "WhatsApp Image 2026-11-23 at 15.55.37 (14).jpeg" },
   logo: "seal",                                   // menu bar logo
   badge: { icon: "graduation-cap", text: "CGPA 9.28" }, // menu bar badge
 
@@ -40,7 +40,7 @@ window.PEPLA_PROFILES.punnu = {
 
   // Notifications right after logging in
   welcome: [
-    { icon: "cake", title: "Welcome, {name}", text: "You turned 25 on 26 Nov and the party is still going. Open apps from the dock. Something on the desktop is locked…", at: 700 },
+    { icon: "cake", title: "Welcome, {name}", text: "You turned 25 on 27 Nov and the party is still going. Open apps from the dock. Something on the desktop is locked…", at: 700 },
     { icon: "message-circle", title: "Sri Bish", text: "Good morning beautiful peplaz. Especially the newly 25 one.", at: 4000 },
     { icon: "message-circle", title: "Messages", text: "You have {friends} unread chats from the peplaz", at: 6500 },
     { icon: "circle-help", title: "Tip", text: "Stuck? Open Help in the menu bar, or type help in Terminal.", at: 9000 },
