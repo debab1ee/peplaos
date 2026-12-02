@@ -499,8 +499,10 @@
             <div class="mb-shop angry">${ico("angry")}</div>
             <h2>ghoti bekiye debo mona</h2>
             <p>Only ${score} / ${GOAL}. The shopkeeper is disappointed.</p>
+            ${D.mishtiLoseSound ? `<p class="mb-verdict">${ico("mic-vocal")} Sri Bish has a few words for you…</p>` : ""}
             <button class="btn primary mb-go">${ico("rotate-ccw")} Try again</button>`;
-          sfx("error"); OS.sys("error");
+          sfx("error");
+          if (D.mishtiLoseSound) setTimeout(() => OS.play(D.mishtiLoseSound), 400); else OS.sys("error");
         }
         stage.appendChild(o);
         $(".mb-go", o).onclick = start;
@@ -1034,7 +1036,7 @@
         mute: () => { if (!SFX.muted) SFX.toggle(); return "sound effects off"; },
         unmute: () => { if (SFX.muted) SFX.toggle(); sfx("pop"); return "sound effects on"; },
         credits: () => `PeplaOS 25, built with love by <span class="yel">${esc(D.author)}</span>\nfor the peplaz agency (est. ${D.foundedYear})\n<span class="cyn">bugs khoma korben.</span>`,
-        exit: () => { setTimeout(() => OS.close("terminal"), 300); return "bye (you can't escape the peplaz)"; },
+        exit: () => { if (D.logoutSound) OS.play(D.logoutSound); setTimeout(() => OS.close("terminal"), D.logoutSound ? 1500 : 300); return D.logoutSound ? "byeeee (styleized)" : "bye (you can't escape the peplaz)"; },
       };
       const files = D.files || {};
       const history = []; let hi = 0;
@@ -1052,7 +1054,7 @@
         if (low === "clear") { [...t.querySelectorAll(".line")].forEach((l) => l !== promptLine && l.remove()); return; }
         if (low === "help" || low.startsWith("help ")) return print(helpText(low.slice(5).trim()));
         if (low.startsWith("cat ")) { const f = raw.slice(4).trim(); return print(files[f] ? (files[f].includes("<span") ? files[f] : esc(files[f])) : `<span class="err">cat: ${esc(f)}: No such file. Like your plans.</span>`); }
-        if (low.startsWith("roast ") && OS.profileId === "chullu") { const t = low.slice(6).trim(); if (t.startsWith("punnu") || t.startsWith("pecho")) { sfx("magic"); return print(`<span class="yel">${esc(rand(D.roasts.Punnu))}</span>\n<span class="muted">— ${esc(rand(D.roastStamps))}</span>`); } sfx("pop"); return print(t.startsWith("gunnu") ? `<span class="cyn">No. Gunnu rani is amader chokher moni.</span> (our only sadness: she never comes to meet us)` : t.startsWith("deba") ? `<span class="cyn">No. Debabiee is the cutu babie, the apple of our eye.</span>` : `<span class="muted">we only roast Punnu. try: roast punnu</span>`); }
+        if (low.startsWith("roast ") && OS.profileId === "chullu") { const t = low.slice(6).trim(); if (t.startsWith("punnu") || t.startsWith("pecho")) { if (!(D.roastSound && OS.play(D.roastSound))) sfx("magic"); return print(`<span class="yel">${esc(rand(D.roasts.Punnu))}</span>\n<span class="muted">— ${esc(rand(D.roastStamps))}</span>`); } sfx("pop"); return print(t.startsWith("gunnu") ? `<span class="cyn">No. Gunnu rani is amader chokher moni.</span> (our only sadness: she never comes to meet us)` : t.startsWith("deba") ? `<span class="cyn">No. Debabiee is the cutu babie, the apple of our eye.</span>` : `<span class="muted">we only roast Punnu. try: roast punnu</span>`); }
         if (low.startsWith("scan ") && OS.profileId === "chullu") { const f = D.foods.find((x) => x.name.toLowerCase().startsWith(low.slice(5).trim())); return print(f ? OS.foodVerdictText(f) : `<span class="err">never heard of it. open Khabar Scanner.</span>`); }
         if (low.startsWith("open ")) { const a = low.slice(5).trim(); const id = Object.keys(OS.apps).filter((k) => OS.forUser(OS.apps[k])).find((k) => k === a || OS.apps[k].name.toLowerCase().startsWith(a)); if (id) { OS.open(id); return print(`opening ${esc(OS.apps[id].name)}…`); } return print(`<span class="err">no app called ${esc(a)}. type apps to see them.</span>`); }
         const fn = cmds[low];

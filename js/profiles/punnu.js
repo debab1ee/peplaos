@@ -49,7 +49,9 @@ window.PEPLA_PROFILES.punnu = {
   // ---- His song (audio/doraemon.mp3) --------------------------------
   sounds: [
     { id: "song", file: "audio/doraemon.mp3", label: "Doraemon Theme (Sou's Version)", icon: "music" },
+    { id: "besshamagi", file: "audio/chullu/besshamagi.mp3", label: "Besshamagi (Sri Bish)" },
   ],
+  mishtiLoseSound: "besshamagi",   // Sri Bish's verdict when he loses Mishti Bhandar
   song: {
     id: "song",
     title: "Doraemon Theme (Sou's Version)",

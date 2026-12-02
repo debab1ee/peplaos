@@ -2,6 +2,7 @@
 // e.g. http://localhost:5525/?smoke&user=chullu
 // It skips the boot, logs in, opens every app for that person and checks the results.
 // Results appear in the console and in window.SMOKE_RESULT.
+const D_ok = (P) => P.logoutSound && P.roastSound && P.sounds.some((x) => x.id === P.logoutSound) && P.sounds.some((x) => x.id === P.roastSound);
 (async () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const results = [];
@@ -96,10 +97,12 @@
     mw.querySelector(".mb-go").click();
     await sleep(2500);
     check("mishti: game running", mw._playing && +mw.querySelector(".mb-time span").textContent < 75);
+    check("mishti: losing plays Sri Bish's besshamagi", P.mishtiLoseSound && P.sounds.some((x) => x.id === P.mishtiLoseSound));
     check("trash shows only the embarrassing album", OS.trashItems.length > 0 && !OS.photos.some((p) => OS.trashItems.some((t) => t.file === p.file)));
   } else {
     const lw = OS.windows.get("live");
-    check("sristi live: setlist + bonus clips", lw.querySelectorAll(".live-track").length === P.songs.length && lw.querySelectorAll(".live-h").length === 2);
+    check("sristi live: songs only (no clips)", lw.querySelectorAll(".live-track").length === P.songs.length && P.songs.every((x) => x.kind !== "clip"));
+    check("her clips have jobs (bye on logout, diss on roast)", D_ok(P));
     const aw = OS.windows.get("affirm");
     const t1 = aw.querySelector(".sc-txt").textContent; aw.querySelector(".aff-nav.next").click(); await sleep(50);
     check("affirmations: next card changes", aw.querySelector(".sc-txt").textContent !== t1);

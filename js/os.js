@@ -116,6 +116,18 @@
     return wrap;
   };
 
+  // Log out: if this person has a goodbye clip, play it first, then go back to login
+  OS.logout = () => {
+    const a = D.logoutSound && OS.play(D.logoutSound);
+    if (!a) return location.reload();
+    const o = el("div", "sleep-overlay bye-overlay", `${ico("hand")} <span>byeeee</span>`);
+    document.body.appendChild(o);
+    let done = false;
+    const go = () => { if (!done) { done = true; location.reload(); } };
+    a.onended = go;
+    setTimeout(go, 8000);
+  };
+
   OS.busy = () => {
     sfx("error");
     OS.sys("busy");
@@ -439,7 +451,7 @@
       if (it.dataset.action === "logout") {
         OS.dialog({
           icon: "door-open", title: "Log out?", text: "You can't leave your own birthday party.",
-          buttons: [{ label: "Stay", primary: true }, { label: "Leave", runaway: true, onClick: () => location.reload() }],
+          buttons: [{ label: "Stay", primary: true }, { label: "Leave", runaway: true, onClick: () => OS.logout() }],
         });
       }
     });

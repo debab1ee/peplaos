@@ -42,15 +42,20 @@ window.PEPLA_PROFILES.chullu = {
   ],
 
   // Her songs (send recordings later; add { title, file: "audio/xyz.mp3", cover, note })
-  sounds: [],
-  // Sristi Live setlist (files in audio/chullu/). kind: "clip" = short bonus voice clips.
+  // Her voice clips, each with its own job:
+  //  bye  -> plays when she logs out or types `exit` in Terminal
+  //  diss -> plays when she runs `roast punnu` in Terminal
+  sounds: [
+    { id: "bye", file: "audio/chullu/styleized-byeeee.mp3", label: "Styleized Byeeee" },
+    { id: "diss", file: "audio/chullu/springdale-diss.mp3", label: "Springdale Diss" },
+  ],
+  logoutSound: "bye",
+  roastSound: "diss",
+  // Sristi Live setlist (files in audio/chullu/)
   songs: [
     { title: "Merry Christmas (Pls Don't Call)", file: "audio/chullu/merry-christmas-pls-dont-call.mp3", note: "December single · 0:56" },
     { title: "Strawberries & Cigarettes", file: "audio/chullu/strawberries-n-cigarretes-always-taste-like-u.mp3", note: "Cover · 1:01" },
     { title: "Amar Joubon Gange Deora", file: "audio/chullu/amar-joubon-gange-deora.mp3", note: "Bangla set · 0:30" },
-    { title: "Styleized Byeeee", file: "audio/chullu/styleized-byeeee.mp3", note: "Bonus clip · 0:06", kind: "clip" },
-    { title: "Springdale Diss", file: "audio/chullu/springdale-diss.mp3", note: "Bonus clip · 0:05", kind: "clip" },
-    { title: "Besshamagi", file: "audio/chullu/besshamagi.mp3", note: "Bonus clip · 0:02", kind: "clip" },
   ],
   systemSounds: { login: null, celebrate: null, error: null, busy: null, trash: null },
 
