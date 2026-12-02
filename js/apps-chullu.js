@@ -199,22 +199,34 @@
               <small>the peplaz agency presents</small>
               <h2>Sristi Live</h2>
               <p class="muted">Resident singer of the peplaz. Opening act for Suga (pending confirmation).</p>
-              <ol class="live-set">${songs.length
-                ? songs.map((s, k) => `<li><button class="live-track" data-k="${k}">${ico("play")}</button><div><b>${esc(s.title)}</b><small>${esc(s.note || "Vocals: Sri Bish. Crowd: 3 peplaz crying.")}</small></div></li>`).join("")
-                : `<li class="soon">${ico("disc-3")}<div><b>Debut album: coming soon</b><small>The recordings are on their way. The crowd is already crying.</small></div></li>`}
-              </ol>
+              ${(() => {
+                const row = (s) => `<li><button class="live-track" data-k="${songs.indexOf(s)}" aria-label="Play ${esc(s.title)}">${ico("play")}</button><div><b>${esc(s.title)}</b><small>${esc(s.note || "Vocals: Sri Bish. Crowd: 3 peplaz crying.")}</small></div></li>`;
+                const main = songs.filter((s) => s.kind !== "clip"), clips = songs.filter((s) => s.kind === "clip");
+                if (!songs.length) return `<ol class="live-set"><li class="soon">${ico("disc-3")}<div><b>Debut album: coming soon</b><small>The recordings are on their way. The crowd is already crying.</small></div></li></ol>`;
+                return `<h4 class="live-h">Setlist</h4><ol class="live-set">${main.map(row).join("")}</ol>` +
+                  (clips.length ? `<h4 class="live-h">Bonus clips</h4><ol class="live-set live-clips">${clips.map(row).join("")}</ol>` : "");
+              })()}
               <button class="btn primary live-encore">${ico("party-popper")} Encore!</button>
             </div>
           </div>
           <div class="live-crowd">${Array.from({ length: 28 }, () => "<i></i>").join("")}</div>
         </div>`;
-      let audio = null;
+      let audio = null, current = null;
+      const live = () => body.querySelector(".live");
+      const reset = () => {
+        body.querySelectorAll(".live-track").forEach((x) => { x.innerHTML = ico("play"); x.closest("li").classList.remove("on"); });
+        live() && live().classList.remove("playing");
+      };
       body.querySelectorAll(".live-track").forEach((b) => (b.onclick = () => {
-        const s = songs[+b.dataset.k];
+        const k = +b.dataset.k, s = songs[k];
         if (audio) audio.pause();
+        if (current === k) { current = null; audio = null; return reset(); }   // tap again = stop
+        reset();
+        current = k;
         audio = new Audio(s.file); audio.play().catch(() => {});
-        body.querySelector(".live").classList.add("playing");
-        audio.onended = () => body.querySelector(".live").classList.remove("playing");
+        b.innerHTML = ico("pause"); b.closest("li").classList.add("on");
+        live().classList.add("playing");
+        audio.onended = () => { current = null; reset(); };
       }));
       $(".live-encore", body).onclick = () => {
         body.querySelector(".live").classList.add("playing");

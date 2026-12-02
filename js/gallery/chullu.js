@@ -43,6 +43,10 @@
       {
         "file": "WhatsApp Image 2026-12-01 at 16.01.45 (2).jpeg",
         "caption": "Pandel hopping at Pujo"
+      },
+      {
+        "file": "WhatsApp Video 2026-12-02 at 14.42.38.mp4",
+        "caption": "That laugh, now in motion"
       }
     ]
   },
@@ -140,6 +144,14 @@
       {
         "file": "WhatsApp Image 2026-12-01 at 16.01.44 (2).jpeg",
         "caption": "Purple lights, natural habitat"
+      },
+      {
+        "file": "WhatsApp Image 2026-12-02 at 14.40.43.jpeg",
+        "caption": "Sunglasses on, staring at the sky, peak peplaz energy"
+      },
+      {
+        "file": "WhatsApp Image 2026-12-02 at 14.43.42.jpeg",
+        "caption": "Dinner, plus one dramatic pose"
       }
     ]
   },
@@ -175,6 +187,10 @@
       {
         "file": "WhatsApp Image 2026-12-01 at 16.01.45.jpeg",
         "caption": "2020 entrance exam, we remember, we're sorry"
+      },
+      {
+        "file": "WhatsApp Image 2026-12-02 at 14.44.00.jpeg",
+        "caption": "'Cleanliness is next to godliness': her status, her rules"
       }
     ]
   }

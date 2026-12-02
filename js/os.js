@@ -385,12 +385,16 @@
     }
     const days = new Set(D.goodMorningDays || []);
     if (days.size) {
-      const months = [["Apr", 3, 30], ["May", 4, 31], ["Jun", 5, 30], ["Jul", 6, 31]];
-      const cells = months.map(([nm, mi, len]) => `<div class="gm-m"><span>${nm}</span><div class="gm-g">${
-        Array.from({ length: len }, (_, i) => { const k = `2026-${String(mi + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`; return `<i class="${days.has(k) ? "on" : ""}" title="${k}"></i>`; }).join("")
+      // one row per month, from the first good morning to the last
+      const sorted = [...days].sort(), first = new Date(sorted[0] + "T00:00:00"), last = new Date(sorted[sorted.length - 1] + "T00:00:00");
+      const months = [];
+      for (let y = first.getFullYear(), mi = first.getMonth(); y < last.getFullYear() || (y === last.getFullYear() && mi <= last.getMonth()); mi === 11 ? (y++, mi = 0) : mi++)
+        months.push([new Date(y, mi, 1).toLocaleDateString("en", { month: "short" }), y, mi, new Date(y, mi + 1, 0).getDate()]);
+      const cells = months.map(([nm, y, mi, len]) => `<div class="gm-m"><span>${nm}</span><div class="gm-g">${
+        Array.from({ length: len }, (_, i) => { const k = `${y}-${String(mi + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`; return `<i class="${days.has(k) ? "on" : ""}" title="${k}"></i>`; }).join("")
       }</div></div>`).join("");
       const g = el("div", "gm-widget", `<small>${ico("sun")} good morning beautiful peplaz</small><b>${D.goodMorningCount || days.size}<span> times · ${days.size} days</span></b>${cells}`);
-      g.onclick = () => OS.notify("sun", "Good morning beautiful peplaz", rand(["Today we're saying it back to you, bordi.", "You said it 46 times. We replied maybe 4. Sorry.", "Your daily greeting is the group's only routine."]));
+      g.onclick = () => OS.notify("sun", "Good morning beautiful peplaz", rand(["Today we're saying it back to you, bordi.", `You said it ${D.goodMorningCount || days.size} times. We replied maybe 4. Sorry.`, "Your daily greeting is the group's only routine."]));
       $("#desktop").appendChild(g);
     }
     const heart = el("div", "desk-seal desk-heart", ico("heart"));

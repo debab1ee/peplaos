@@ -98,6 +98,8 @@
     check("mishti: game running", mw._playing && +mw.querySelector(".mb-time span").textContent < 75);
     check("trash shows only the embarrassing album", OS.trashItems.length > 0 && !OS.photos.some((p) => OS.trashItems.some((t) => t.file === p.file)));
   } else {
+    const lw = OS.windows.get("live");
+    check("sristi live: setlist + bonus clips", lw.querySelectorAll(".live-track").length === P.songs.length && lw.querySelectorAll(".live-h").length === 2);
     const aw = OS.windows.get("affirm");
     const t1 = aw.querySelector(".sc-txt").textContent; aw.querySelector(".aff-nav.next").click(); await sleep(50);
     check("affirmations: next card changes", aw.querySelector(".sc-txt").textContent !== t1);

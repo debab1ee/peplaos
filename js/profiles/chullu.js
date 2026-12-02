@@ -43,7 +43,15 @@ window.PEPLA_PROFILES.chullu = {
 
   // Her songs (send recordings later; add { title, file: "audio/xyz.mp3", cover, note })
   sounds: [],
-  songs: [],
+  // Sristi Live setlist (files in audio/chullu/). kind: "clip" = short bonus voice clips.
+  songs: [
+    { title: "Merry Christmas (Pls Don't Call)", file: "audio/chullu/merry-christmas-pls-dont-call.mp3", note: "December single · 0:56" },
+    { title: "Strawberries & Cigarettes", file: "audio/chullu/strawberries-n-cigarretes-always-taste-like-u.mp3", note: "Cover · 1:01" },
+    { title: "Amar Joubon Gange Deora", file: "audio/chullu/amar-joubon-gange-deora.mp3", note: "Bangla set · 0:30" },
+    { title: "Styleized Byeeee", file: "audio/chullu/styleized-byeeee.mp3", note: "Bonus clip · 0:06", kind: "clip" },
+    { title: "Springdale Diss", file: "audio/chullu/springdale-diss.mp3", note: "Bonus clip · 0:05", kind: "clip" },
+    { title: "Besshamagi", file: "audio/chullu/besshamagi.mp3", note: "Bonus clip · 0:02", kind: "clip" },
+  ],
   systemSounds: { login: null, celebrate: null, error: null, busy: null, trash: null },
 
   // Certified safe cake: no gluten, no dairy.
@@ -141,9 +149,9 @@ window.PEPLA_PROFILES.chullu = {
     { cat: "For bordi", text: "Belated does not mean forgotten. It means we wanted it to be perfect." },
   ],
 
-  // ---- Good morning streak (real dates from the group chat export) -------
-  goodMorningDays: ["2026-04-02","2026-04-05","2026-04-07","2026-04-09","2026-04-10","2026-04-12","2026-04-13","2026-04-16","2026-04-18","2026-04-20","2026-04-22","2026-04-24","2026-04-25","2026-04-27","2026-05-02","2026-05-03","2026-05-06","2026-05-07","2026-05-10","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-19","2026-05-23","2026-05-27","2026-06-03","2026-06-08","2026-06-15","2026-06-17","2026-06-18","2026-06-20","2026-06-23","2026-07-02","2026-07-04","2026-07-05","2026-07-06","2026-07-09","2026-07-12","2026-07-13","2026-07-15","2026-07-18","2026-07-20","2026-07-21","2026-07-23"],
-  goodMorningCount: 46,
+  // ---- Good morning streak (real dates from the group chat, 1 Apr – 2 Dec 2026) ----
+  goodMorningDays: ["2026-04-02","2026-04-05","2026-04-07","2026-04-09","2026-04-10","2026-04-12","2026-04-13","2026-04-16","2026-04-18","2026-04-20","2026-04-22","2026-04-24","2026-04-25","2026-04-27","2026-05-02","2026-05-03","2026-05-06","2026-05-07","2026-05-10","2026-05-12","2026-05-13","2026-05-14","2026-05-19","2026-05-23","2026-05-27","2026-06-03","2026-06-08","2026-06-15","2026-06-17","2026-06-18","2026-06-20","2026-06-23","2026-07-02","2026-07-04","2026-07-05","2026-07-06","2026-07-09","2026-07-12","2026-07-13","2026-07-15","2026-07-18","2026-07-20","2026-07-21","2026-07-23","2026-07-28","2026-07-30","2026-08-02","2026-08-04","2026-08-08","2026-08-11","2026-08-13","2026-08-14","2026-08-15","2026-08-18","2026-08-21","2026-08-22","2026-08-24","2026-08-25","2026-08-27","2026-08-31","2026-09-02","2026-09-03","2026-09-04","2026-09-05","2026-09-06","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-19","2026-09-21","2026-09-22","2026-09-26","2026-09-28","2026-09-29","2026-10-01","2026-10-03","2026-10-04","2026-10-05","2026-10-06","2026-10-08","2026-10-09","2026-10-10","2026-10-13","2026-10-23","2026-10-25","2026-10-27","2026-10-28","2026-10-30","2026-11-03","2026-11-05","2026-11-06","2026-11-18","2026-11-20","2026-11-22","2026-11-24","2026-11-26","2026-11-28","2026-11-29","2026-11-30","2026-12-01"],
+  goodMorningCount: 110,
 
   // ---- Belated.app ---------------------------------------------------------
   belatedSteps: [
@@ -185,7 +193,7 @@ window.PEPLA_PROFILES.chullu = {
       "IIM topper with a 9.28 CGPA, and he still can't choose between nonta and meetha.",
       "His hair has a skincare routine. His sleep schedule does not.",
       "Two glasses of wine and he starts a TED talk about how much he loves us.",
-      "930 stickers in four months. Use your words, pecho.",
+      "1,996 stickers since April. Use your words, pecho.",
       "Pecho matal. That's the roast. That's all of it.",
     ],
   },
@@ -267,17 +275,17 @@ window.PEPLA_PROFILES.chullu = {
     { title: "Five Times She Roasted Him and One Time She Didn't", words: "12,900", chapters: "6/6", tags: ["Friendship", "Roasting", "Hurt/Comfort", "Pecho Matal"], summary: "Punnu deserved all five. The sixth one made everyone cry." },
     { title: "The Gluten-Free Bakery on the Corner", words: "61,200", chapters: "19/?", tags: ["Coffee Shop AU", "Bakery AU", "Dairy-Free Pastries", "Cozy"], summary: "A bakery where everything is safe to eat, and the baker writes notes on the boxes." },
     { title: "Crochet Club Meets at Midnight", words: "33,000", chapters: "11/12", tags: ["Cozy", "Yarn", "Granny Squares", "Comfort Read"], summary: "Every stitch is a secret. Every scarf is a love letter." },
-    { title: "She Said Good Morning 46 Times", words: "4,600", chapters: "1/1", tags: ["Fluff", "Group Chat", "Peplaz", "Based On A True Story"], summary: "And every single time, someone was glad she did." },
+    { title: "She Said Good Morning 110 Times", words: "4,600", chapters: "1/1", tags: ["Fluff", "Group Chat", "Peplaz", "Based On A True Story"], summary: "And every single time, someone was glad she did." },
   ],
 
   // ---- Peplaz Wrapped (real stats from the group chat export, Apr–Jul 2026) ----
   wrapped: {
-    messages: 5984, rank: 1, groupTotal: 20703, from: "01 Apr", to: "26 Jul 2026", daysActive: 117, totalDays: 117,
-    topPhrases: ["yes", "same", "haa", "ha re", "haaa"],
-    media: { voiceNotes: 142, photos: 120, videos: 72, stickers: 34 },
-    peakHour: 22, busiestDay: "13 May", busiestDayCount: 284, mostMentioned: "Gunnu",
-    lateNight: 540, goodMornings: 46, loveYous: 12, laughs: 38,
-    personality: { title: "The Bordi", text: "Most messages, most good mornings, most voice notes. You hold the group together, one 'ha re' at a time." },
+    messages: 13547, rank: 1, groupTotal: 44300, from: "01 Apr", to: "02 Dec 2026", daysActive: 246, totalDays: 246,
+    topPhrases: ["yes", "guys", "same", "hehe", "ikr"],
+    media: { stickers: 234, photos: 309, voiceNotes: 516, videos: 97 },
+    peakHour: 22, busiestDay: "13 May", busiestDayCount: 284, mostMentioned: "Punnu",
+    lateNight: 1110, goodMornings: 110, loveYous: 22, laughs: 78,
+    personality: { title: "The Bordi", text: "Most messages, most good mornings, most voice notes. You hold the group together, one 'guys' at a time." },
   },
 
   appsToUnlock: 5,

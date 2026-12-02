@@ -1085,3 +1085,10 @@ body[data-profile="chullu"] .ph-nav .ico-svg, body[data-profile="chullu"] .ph-he
 /* hover wiggles */
 .dock-item:hover .ico.art { animation: iconHop .5s ease; }
 @keyframes iconHop { 30% { transform: scale(1.35) translateY(-8px) rotate(-4deg); } 60% { transform: scale(1.35) translateY(-6px) rotate(3deg); } 100% { transform: scale(1.35) translateY(-6px); } }
+.gm-g { grid-template-columns: repeat(31, 1fr) !important; gap: 1px !important; }
+.gm-g i { border-radius: 1px !important; }
+.live-h { margin: 12px 0 4px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: .7; }
+.live-set { margin: 6px 0 !important; }
+.live-set li.on { background: rgba(255,111,216,.25); box-shadow: inset 0 0 0 1px rgba(255,111,216,.6); }
+.live-clips li { padding: 6px 10px; }
+.live-info { max-height: 100%; overflow: auto; }

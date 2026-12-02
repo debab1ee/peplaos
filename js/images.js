@@ -35,7 +35,11 @@ window.PEPLA_IMAGES = {
     "WhatsApp Image 2026-12-01 at 16.01.45 (1).jpeg",
     "WhatsApp Image 2026-12-01 at 16.01.45 (2).jpeg",
     "WhatsApp Image 2026-12-01 at 16.01.45 (3).jpeg",
-    "WhatsApp Image 2026-12-01 at 16.01.45.jpeg"
+    "WhatsApp Image 2026-12-01 at 16.01.45.jpeg",
+    "WhatsApp Image 2026-12-02 at 14.40.43.jpeg",
+    "WhatsApp Image 2026-12-02 at 14.43.42.jpeg",
+    "WhatsApp Image 2026-12-02 at 14.44.00.jpeg",
+    "WhatsApp Video 2026-12-02 at 14.42.38.mp4"
   ],
   "punnu": [
     "WhatsApp Image 2026-11-23 at 15.55.37 (1).jpeg",

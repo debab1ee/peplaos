@@ -147,22 +147,22 @@ window.PEPLA_PROFILES.punnu = {
       stats: { Aura: "7200", Chaos: "99", "Nonta/Meetha": "both", Rizz: "low" },
       move: "Nonta Meetha Loop — confuses enemy forever." },
     { name: "Sristerina Borahina", art: ["crown", "sparkles"], rarity: "LEGENDARY", who: "sri bish (amader bordi)",
-      stats: { Roasts: "∞", Prettiness: "∞", "Good mornings": "46", Voice: "resident singer" },
+      stats: { Roasts: "∞", Prettiness: "∞", "Good mornings": "110", Voice: "resident singer" },
       move: "Jhamtam — she's busy, otherwise she would jhamtam you (you'd deserve it)." },
     { name: "Peplapig Supremo", art: ["piggy-bank", "crown"], rarity: "MYTHIC (ds³)", who: "peplaz agency, est. 2019",
       stats: { Founded: "2019", Members: "4", Brain: "1 (shared)", Love: "too much" },
-      move: "Group Chat Spam — 20,703 messages, 0 plans." },
+      move: "Group Chat Spam — 44,300 messages, 0 plans." },
   ],
 
   // How many different apps he must open before Top Secret unlocks
   // ---- Peplaz Wrapped (real stats from the group chat export, Apr–Jul 2026) ----
   wrapped: {
-    messages: 5773, rank: 2, groupTotal: 20703, from: "02 Apr", to: "26 Jul 2026", daysActive: 116, totalDays: 117,
-    topPhrases: ["yes", "hyaa", "hmmm", "yess", "yas"],
-    media: { stickers: 930, photos: 158, voiceNotes: 169, videos: 49 },
+    messages: 11680, rank: 3, groupTotal: 44300, from: "02 Apr", to: "02 Dec 2026", daysActive: 245, totalDays: 246,
+    topPhrases: ["yes", "hmmm", "hyaa", "yess", "hya"],
+    media: { stickers: 1996, photos: 312, voiceNotes: 410, videos: 72 },
     peakHour: 22, busiestDay: "13 May", busiestDayCount: 367, mostMentioned: "Gunnu",
-    lateNight: 453, goodMornings: 38, loveYous: 9, laughs: 49,
-    personality: { title: "The Sticker Lord", text: "930 stickers in four months. Words are for people with fewer stickers. Also: hyaa." },
+    lateNight: 1022, goodMornings: 78, loveYous: 16, laughs: 88,
+    personality: { title: "The Sticker Lord", text: "1,996 stickers in eight months. Words are for people with fewer stickers. Also: hyaa." },
   },
 
   appsToUnlock: 6,

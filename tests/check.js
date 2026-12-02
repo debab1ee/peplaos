@@ -80,8 +80,21 @@ test("chullu: affirmations, foods, fics, shows, roasts and BTS videos are filled
   assert(C.affirmations.length >= 20, "fewer than 20 affirmations");
   assert(C.foods.length >= 10 && C.fics.length && C.shows.length && Object.keys(C.roasts).length, "missing content");
   for (const v of C.btsVideos) assert(/^[A-Za-z0-9_-]{11}$/.test(v.id), `bad id ${v.id}`);
-  assert(C.goodMorningDays.length === 45, "good morning days should be the 45 from the chat");
+  assert(C.goodMorningDays.length === 105, "good morning days should be the 105 from the chat");
 });
+test("chullu: every Sristi Live song file exists", () => {
+  const songs = PROFILES.chullu.songs || [];
+  assert(songs.length >= 3, "expected her songs");
+  for (const s of songs) assert(fs.existsSync(rel(s.file)), `missing ${s.file}`);
+});
+test("no chat export or raw voice notes inside the website", () => {
+  for (const d of ["images", "audio"]) {
+    const walk = (p) => fs.readdirSync(p, { withFileTypes: true }).flatMap((x) => x.isDirectory() ? walk(path.join(p, x.name)) : [x.name]);
+    const bad = walk(rel(d)).filter((f) => /\.(zip|txt|ogg|opus)$/i.test(f));
+    assert(!bad.length, `remove from ${d}/: ${bad.join(", ")}`);
+  }
+});
+
 test("punnu: seal videos have valid YouTube ids", () => { for (const v of PROFILES.punnu.sealVideos) assert(/^[A-Za-z0-9_-]{11}$/.test(v.id), `bad id "${v.id}"`); });
 test("birthday seal photo exists", () => assert(fs.existsSync(rel("assets/seal.jpg")), "missing assets/seal.jpg"));
 
