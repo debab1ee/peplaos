@@ -44,13 +44,10 @@ window.PEPLA_PROFILES.chullu = {
   // Her songs (send recordings later; add { title, file: "audio/xyz.mp3", cover, note })
   // Her voice clips, each with its own job:
   //  bye  -> plays when she logs out or types `exit` in Terminal
-  //  diss -> plays when she runs `roast punnu` in Terminal
   sounds: [
     { id: "bye", file: "audio/chullu/styleized-byeeee.mp3", label: "Styleized Byeeee" },
-    { id: "diss", file: "audio/chullu/springdale-diss.mp3", label: "Springdale Diss" },
   ],
   logoutSound: "bye",
-  roastSound: "diss",
   // Sristi Live setlist (files in audio/chullu/)
   songs: [
     { title: "Merry Christmas (Pls Don't Call)", file: "audio/chullu/merry-christmas-pls-dont-call.mp3", note: "December single · 0:56" },

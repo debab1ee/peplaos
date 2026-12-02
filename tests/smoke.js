@@ -2,7 +2,7 @@
 // e.g. http://localhost:5525/?smoke&user=chullu
 // It skips the boot, logs in, opens every app for that person and checks the results.
 // Results appear in the console and in window.SMOKE_RESULT.
-const D_ok = (P) => P.logoutSound && P.roastSound && P.sounds.some((x) => x.id === P.logoutSound) && P.sounds.some((x) => x.id === P.roastSound);
+const D_ok = (P) => P.logoutSound && P.sounds.some((x) => x.id === P.logoutSound);
 (async () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const results = [];
@@ -102,7 +102,7 @@ const D_ok = (P) => P.logoutSound && P.roastSound && P.sounds.some((x) => x.id =
   } else {
     const lw = OS.windows.get("live");
     check("sristi live: songs only (no clips)", lw.querySelectorAll(".live-track").length === P.songs.length && P.songs.every((x) => x.kind !== "clip"));
-    check("her clips have jobs (bye on logout, diss on roast)", D_ok(P));
+    check("her byeeee clip plays on logout", D_ok(P));
     const aw = OS.windows.get("affirm");
     const t1 = aw.querySelector(".sc-txt").textContent; aw.querySelector(".aff-nav.next").click(); await sleep(50);
     check("affirmations: next card changes", aw.querySelector(".sc-txt").textContent !== t1);

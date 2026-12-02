@@ -87,6 +87,10 @@ test("chullu: every Sristi Live song file exists", () => {
   assert(songs.length >= 3, "expected her songs");
   for (const s of songs) assert(fs.existsSync(rel(s.file)), `missing ${s.file}`);
 });
+test("the Springdale clip is gone for good", () => {
+  assert(!fs.existsSync(rel("audio/chullu/springdale-diss.mp3")), "springdale-diss.mp3 is back");
+  for (const f of jsFiles("js")) assert(!/springdale/i.test(fs.readFileSync(rel(f), "utf8")), `${f} still mentions springdale`);
+});
 test("no chat export or raw voice notes inside the website", () => {
   for (const d of ["images", "audio"]) {
     const walk = (p) => fs.readdirSync(p, { withFileTypes: true }).flatMap((x) => x.isDirectory() ? walk(path.join(p, x.name)) : [x.name]);
