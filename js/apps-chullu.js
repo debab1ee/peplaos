@@ -22,20 +22,6 @@
     setTimeout(() => o.remove(), 2600);
   };
 
-  /* ---------- hand-drawn doodles for the affirmation cards ---------- */
-  const DOODLES = {
-    flower: '<path d="M12 12m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0"/><path d="M12 9.8c-1-3.2 2-4.6 2.4-2.2M14.2 12c3.2-1 4.6 2 2.2 2.4M12 14.2c1 3.2-2 4.6-2.4 2.2M9.8 12c-3.2 1-4.6-2-2.2-2.4"/><path d="M12 16.5v5"/>',
-    star: '<path d="M12 3.5l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/>',
-    heart: '<path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/>',
-    sun: '<circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
-    cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 18z"/>',
-    sparkle: '<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/>',
-    yarn: '<circle cx="11" cy="12" r="7"/><path d="M6 9c3 1 7 1 10-1M5 13c4 1.5 8 1.4 12-.5M8 18c1.5-3.5 2-8 1-12.5M13 18.6c1-4 1-9-1-13"/><path d="M18 15c2 1 3 3 2.5 5"/>',
-    moon: '<path d="M19 14.5A7.5 7.5 0 1 1 10.5 5a6 6 0 0 0 8.5 9.5z"/>',
-  };
-  const doodle = (k, cls = "") => `<svg class="doodle ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${DOODLES[k]}</svg>`;
-  const PASTELS = [["#fde2e4", "#c9184a"], ["#e2ece9", "#2d6a4f"], ["#fff1e6", "#bc6c25"], ["#e9e4ff", "#5a3fc0"], ["#dff3ff", "#1d6fa5"], ["#fff8c9", "#8a6d00"], ["#ffe5f1", "#a4135f"]];
-
   /* ================= AFFIRMATIONS — written on the city ================= */
   // Each affirmation appears on a different street scene (all drawn in CSS):
   // a brick wall, a rooftop billboard, a road sign, a neon sign, a station board,
@@ -89,7 +75,6 @@
         stage.classList.remove("walk-l", "walk-r"); void stage.offsetWidth; stage.classList.add(dir < 0 ? "walk-l" : "walk-r");
         $("[data-fav]", body).classList.toggle("primary", fav.has(a.text));
         $(".aff-count", body).textContent = `${i + 1} of ${list.length}`;
-        $(".aff-text-plain", body)?.remove();
       };
       const go = (d) => { sfx("swap"); i += d; draw(d); };
       $(".prev", body).onclick = () => go(-1);

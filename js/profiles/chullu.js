@@ -65,14 +65,35 @@ window.PEPLA_PROFILES.chullu = {
     button: "borahae",
   },
 
-  // Messages.app — PLACEHOLDERS until the real wishes arrive
+  // Messages.app — real lines from the group chat (2026), said to or about her
   friends: [
     {
-      name: "peplaz", color: "#9d6bff", icon: "heart",
+      name: "Punnu", color: "#5e5ce6", icon: "seal",
       messages: [
-        "Happy belated 25th, amader bordi",
-        "We're late. We know. The real wishes are being typed right now (for 23 days)",
-        "Meanwhile: you're the prettiest, the funniest and the scariest of us. In that order.",
+        "toke ami e bhalobashi ekmatro",
+        "Sri Bish ke ami sobche beshi bhalobashi. I just can't show it enough",
+        "reiterating je we love you",
+        "you were missed 😕",
+        "All the best, we are here",
+        "don't worry ❤️❤️❤️",
+      ],
+    },
+    {
+      name: "Gunnu", color: "#30d158", icon: "crown",
+      messages: [
+        "Yayyyyy",
+        "Sundori",
+        "Pretty",
+        "Alll the bestttt sristi",
+      ],
+    },
+    {
+      name: "Debabiee", color: "#ff375f", icon: "heart",
+      messages: [
+        "welcomeeeeeeeee",
+        "yayyyyyyyy",
+        "Allllllll the bestttttto",
+        "eta Sri Bish best kore",
       ],
     },
   ],
@@ -259,6 +280,7 @@ window.PEPLA_PROFILES.chullu = {
   // ---- Sristi+ (K-dramas and anime) — official trailers on YouTube -------
   // yt = YouTube video id of an official trailer (Netflix K-Content, Crunchyroll, GKIDS)
   shows: [
+    { row: "Just finished", title: "Where the Mask Ends", kind: "C-drama", yt: "uXigwrXDRJg", ep: "Finished it. Still not over it.", prog: 100 },
     { row: "Continue watching", title: "Twenty-Five Twenty-One", kind: "K-drama", yt: "gYp4cKumTwU", ep: "Ep 16: you're 25 now too", prog: 94 },
     { row: "Continue watching", title: "SPY x FAMILY", kind: "Anime", yt: "6sosTNRw_uQ", ep: "Ep 11 of 12. 'Finishing it tomorrow.'", prog: 88 },
     { row: "Because you cried at 3 am", title: "Crash Landing on You", kind: "K-drama", yt: "eXMjTXL2Vks", ep: "Rewatch #3 (tissues ready)", prog: 100 },
